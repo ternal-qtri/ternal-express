@@ -13,7 +13,7 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 
 | ✓ | # | Việc | Phạm vi | Ghi chú |
 |---|---|---|---|---|
-| | 0.1 | Khởi tạo git ở **gốc** monorepo, `.gitignore` chung (bỏ `.idea/`, `node_modules/`, `target/`, `.env`), tạo repo public trên GitHub | Hạ tầng | Đã `git init` ở gốc (nhánh `main`) và có `.gitignore` chung; còn commit đầu tiên và tạo repo trên GitHub |
+| ✓ | 0.1 | Khởi tạo git ở **gốc** monorepo, `.gitignore` chung (bỏ `.idea/`, `node_modules/`, `target/`, `.env`), tạo repo public trên GitHub | Hạ tầng | Repo public `ternal-qtri/ternal-express`, commit đầu `2df3925` (18/12/2026) |
 | ✓ | 0.2 | Đồng bộ PLAN với dự án vừa tạo: Maven, package `com.ternal`, daisyUI; nâng Java 17 → 25 trong `pom.xml` | Tài liệu | Đã chốt 18/12/2026 |
 | | 0.3 | `docker-compose.yml` profile `core`: PostgreSQL, Redis, Mailpit | Hạ tầng | |
 | | 0.4 | `.env` + `.env.example`; tách cấu hình theo profile `dev` / `test` / `prod`; bỏ mật khẩu DB ghi cứng trong `application.properties` | BE | |
@@ -31,7 +31,7 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 | | 0.16 | API client: `fetch` gửi cookie, gắn CSRF header, tự gọi refresh khi nhận 401 | FE | |
 | | 0.17 | Component dùng chung: toast, modal xác nhận, phân trang, trạng thái rỗng | FE | |
 | | 0.18 | CI GitHub Actions: build + test backend, lint + type-check + build frontend | Hạ tầng | |
-| | 0.19 | `CLAUDE.md`, mẫu ADR, ADR 0001 chọn PostgreSQL | Tài liệu | |
+| ✓ | 0.19 | `CLAUDE.md`, mẫu ADR, ADR 0001 chọn PostgreSQL | Tài liệu | Kèm cài `mattpocock-skills`, quy trình ở `docs/agents/workflow.md` |
 
 ## Giai đoạn 1. Xác thực và người dùng
 
