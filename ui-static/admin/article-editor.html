@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soạn bài viết - TernalExpress Admin</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+
+    /* Giống hệt .article-body ở article.html: soạn thấy sao thì độc giả thấy vậy */
+    .article-body { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.8; }
+    .article-body > * + * { margin-top: 1.25rem; }
+    .article-body h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; }
+    .article-body h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; }
+    .article-body a { color: var(--color-primary); text-decoration: underline; }
+    .article-body blockquote { border-left: 4px solid var(--color-primary); padding: .25rem 0 .25rem 1rem; font-style: italic; color: color-mix(in oklab, var(--color-base-content) 80%, transparent); }
+    .article-body ul { list-style: disc; padding-left: 1.5rem; }
+    .article-body ol { list-style: decimal; padding-left: 1.5rem; }
+    .article-body li + li { margin-top: .5rem; }
+    .article-body img { width: 100%; border-radius: var(--radius-box); }
+    .article-body hr { border-color: var(--color-base-300); }
+
+    /* Riêng cho editor */
+    .ProseMirror { outline: none; min-height: 24rem; }
+    .ProseMirror img.ProseMirror-selectednode { outline: 3px solid var(--color-primary); }
+    .ProseMirror p.is-editor-empty:first-child::before {
+      content: attr(data-placeholder); float: left; height: 0; pointer-events: none;
+      color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+    }
+    .tb-btn.is-active { background: color-mix(in oklab, var(--color-primary) 15%, transparent); color: var(--color-primary); }
+  </style>
+</head>
+<body class="font-sans text-base-content">
+  <div class="drawer lg:drawer-open">
+    <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+    <div class="drawer-content flex flex-col min-h-screen bg-base-200">
+      <!-- Topbar -->
+      <header class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-20 px-4 gap-2">
+        <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Mở menu quản trị">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
+        <div class="flex-1 min-w-0">
+          <div class="breadcrumbs text-sm hidden sm:block">
+            <ul>
+              <li><a href="dashboard.html">Quản trị</a></li>
+              <li><a href="articles.html">Bài viết</a></li>
+              <li id="crumb">Viết bài mới</li>
+            </ul>
+          </div>
+        </div>
+        <span id="save-status" class="text-xs text-base-content/60 hidden sm:inline" aria-live="polite">Chưa lưu</span>
+        <a href="../article.html" target="_blank" class="btn btn-ghost btn-sm">Xem trước</a>
+        <button type="button" class="btn btn-sm" data-save="draft">Lưu nháp</button>
+      </header>
+
+      <main class="p-4 md:p-6">
+        <div id="page-alert" class="mb-4" aria-live="assertive"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- ===== CỘT SOẠN THẢO ===== -->
+          <div class="xl:col-span-8 flex flex-col gap-4 min-w-0">
+            <div class="card bg-base-100 border border-base-300">
+              <div class="card-body gap-3 p-4 md:p-6">
+                <label for="title" class="sr-only">Tiêu đề</label>
+                <textarea id="title" rows="1" maxlength="150" placeholder="Tiêu đề bài viết"
+                  class="w-full border-0 resize-none overflow-hidden bg-transparent font-serif text-2xl md:text-3xl font-bold leading-tight outline-none placeholder:text-base-content/30"></textarea>
+                <div class="text-xs text-base-content/50 text-right -mt-2"><span id="title-count">0</span>/150</div>
+
+                <label for="sapo" class="sr-only">Sapo (đoạn dẫn)</label>
+                <textarea id="sapo" rows="2" maxlength="300" placeholder="Sapo: đoạn dẫn tóm tắt nội dung, hiển thị ngay dưới tiêu đề"
+                  class="w-full border-0 resize-none overflow-hidden bg-transparent font-serif text-lg font-semibold leading-relaxed outline-none placeholder:text-base-content/30 placeholder:font-normal"></textarea>
+                <div class="text-xs text-base-content/50 text-right -mt-2"><span id="sapo-count">0</span>/300</div>
+              </div>
+            </div>
+
+            <div class="card bg-base-100 border border-base-300">
+              <!-- Toolbar -->
+              <div id="toolbar" role="toolbar" aria-label="Định dạng văn bản"
+                class="flex flex-wrap items-center gap-0.5 p-2 border-b border-base-300 sticky top-16 z-10 bg-base-100 rounded-t-box">
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="undo" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="redo" title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+                <div class="divider divider-horizontal mx-0.5"></div>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm" data-cmd="h2" title="Tiêu đề mục" aria-label="Tiêu đề cấp 2">H2</button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm" data-cmd="h3" title="Tiêu đề phụ" aria-label="Tiêu đề cấp 3">H3</button>
+                <div class="divider divider-horizontal mx-0.5"></div>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square font-bold" data-cmd="bold" title="Đậm (Ctrl+B)" aria-label="Đậm">B</button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square italic font-serif" data-cmd="italic" title="Nghiêng (Ctrl+I)" aria-label="Nghiêng">I</button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square underline" data-cmd="underline" title="Gạch chân (Ctrl+U)" aria-label="Gạch chân">U</button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square line-through" data-cmd="strike" title="Gạch ngang" aria-label="Gạch ngang">S</button>
+                <div class="divider divider-horizontal mx-0.5"></div>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="bulletList" title="Danh sách" aria-label="Danh sách gạch đầu dòng">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="orderedList" title="Danh sách đánh số" aria-label="Danh sách đánh số">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M4 9h3M4 15h3l-3 4h3"/></svg></button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="blockquote" title="Trích dẫn" aria-label="Trích dẫn">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.7-1.2C7.7 15 8.4 13.8 8.5 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.7-1.2c1.4-.8 2.1-2 2.2-3.8H15z"/></svg></button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="hr" title="Đường kẻ ngang" aria-label="Chèn đường kẻ ngang">―</button>
+                <div class="divider divider-horizontal mx-0.5"></div>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="link" title="Chèn liên kết (Ctrl+K)" aria-label="Chèn liên kết">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+                <button type="button" class="tb-btn btn btn-ghost btn-sm btn-square" data-cmd="image" title="Chèn ảnh" aria-label="Chèn ảnh">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 16-5-5-9 9"/></svg></button>
+                <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+              </div>
+
+              <div id="editor" class="article-body p-4 md:p-8">
+                <div class="flex items-center gap-2 text-sm text-base-content/50 font-sans"><span class="loading loading-spinner loading-sm"></span> Đang tải trình soạn thảo...</div>
+              </div>
+
+              <div class="flex justify-between px-4 py-2 border-t border-base-300 text-xs text-base-content/50">
+                <span><span id="word-count">0</span> từ · <span id="char-count">0</span> ký tự</span>
+                <span>Ctrl+S để lưu nháp</span>
+              </div>
+            </div>
+
+            <!-- Dữ liệu gửi backend: để hiểu contentJson / contentHtml (xem PLAN mục 3.2) -->
+            <details class="collapse collapse-arrow bg-base-100 border border-base-300" id="payload-box">
+              <summary class="collapse-title text-sm font-medium">Dữ liệu sẽ gửi lên backend (contentJson / contentHtml)</summary>
+              <div class="collapse-content">
+                <pre id="payload" class="text-xs bg-base-200 rounded-box p-3 overflow-auto max-h-96"></pre>
+              </div>
+            </details>
+          </div>
+
+          <!-- ===== CỘT THIẾT LẬP ===== -->
+          <aside class="xl:col-span-4 flex flex-col gap-4">
+            <!-- Xuất bản -->
+            <section class="card bg-base-100 border border-base-300">
+              <div class="card-body gap-3 p-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-semibold">Xuất bản</h2>
+                  <span id="status-badge" class="badge badge-sm badge-ghost">Nháp</span>
+                </div>
+                <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-base-content/70">
+                  <dt>Phiên bản</dt><dd id="version" class="text-right">–</dd>
+                  <dt>Tác giả</dt><dd class="text-right">Minh An</dd>
+                  <dt>Lịch sử</dt><dd class="text-right"><a id="history-link" href="article-history.html" class="link link-primary">Xem các phiên bản</a></dd>
+                </dl>
+
+                <fieldset class="flex flex-col gap-2 mt-1">
+                  <legend class="text-sm font-medium mb-1">Thời điểm xuất bản</legend>
+                  <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="publishMode" value="now" class="radio radio-sm radio-primary" checked /> Xuất bản ngay</label>
+                  <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="publishMode" value="schedule" class="radio radio-sm radio-primary" /> Hẹn giờ</label>
+                  <input type="datetime-local" id="publishAt" class="input input-sm w-full hidden" aria-label="Thời điểm hẹn xuất bản" />
+                </fieldset>
+
+                <button type="button" id="publish-btn" class="btn btn-primary w-full" data-save="publish">Xuất bản</button>
+              </div>
+            </section>
+
+            <!-- Phân loại -->
+            <section class="card bg-base-100 border border-base-300">
+              <div class="card-body gap-3 p-4">
+                <h2 class="font-semibold">Phân loại</h2>
+                <fieldset class="fieldset p-0">
+                  <label for="category" class="fieldset-legend pb-1">Danh mục</label>
+                  <select id="category" class="select select-sm w-full">
+                    <option value="">Chọn danh mục</option>
+                    <option>Thời sự</option><option>Thế giới</option><option>Kinh doanh</option>
+                    <option>Khoa học</option><option>Số hóa</option><option>Thể thao</option>
+                    <option>Giải trí</option><option>Sức khỏe</option><option>Giáo dục</option><option>Du lịch</option>
+                  </select>
+                </fieldset>
+                <fieldset class="fieldset p-0">
+                  <label for="tag-input" class="fieldset-legend pb-1">Tag</label>
+                  <div class="input input-sm w-full h-auto min-h-8 flex-wrap py-1 gap-1" id="tag-box">
+                    <input id="tag-input" type="text" class="flex-1 min-w-24" placeholder="Nhập tag rồi Enter" />
+                  </div>
+                  <p class="text-xs text-base-content/50">Tối đa 10 tag. Enter hoặc dấu phẩy để thêm.</p>
+                </fieldset>
+              </div>
+            </section>
+
+            <!-- Ảnh đại diện -->
+            <section class="card bg-base-100 border border-base-300">
+              <div class="card-body gap-3 p-4">
+                <h2 class="font-semibold">Ảnh đại diện</h2>
+                <label id="thumb-drop" for="thumb-input"
+                  class="flex flex-col items-center justify-center gap-1 aspect-video rounded-box border-2 border-dashed border-base-300 hover:border-primary cursor-pointer text-sm text-base-content/60 text-center p-4 overflow-hidden relative">
+                  <svg class="size-8 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  <span>Kéo thả hoặc bấm để tải ảnh lên</span>
+                  <span class="text-xs">JPG, PNG, WebP · tối đa 5MB · khuyến nghị 1200×675</span>
+                  <img id="thumb-preview" alt="" class="absolute inset-0 w-full h-full object-cover hidden" />
+                </label>
+                <input type="file" id="thumb-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                <progress id="thumb-progress" class="progress progress-primary w-full hidden" max="100" value="0"></progress>
+                <div id="thumb-actions" class="hidden gap-2">
+                  <label for="thumb-input" class="btn btn-xs">Đổi ảnh</label>
+                  <button type="button" id="thumb-remove" class="btn btn-xs btn-ghost text-error">Gỡ ảnh</button>
+                </div>
+                <input id="thumb-alt" type="text" class="input input-sm w-full" placeholder="Mô tả ảnh (alt) cho SEO và người khiếm thị" maxlength="150" aria-label="Mô tả ảnh đại diện" />
+              </div>
+            </section>
+
+            <!-- SEO -->
+            <section class="card bg-base-100 border border-base-300">
+              <div class="card-body gap-3 p-4">
+                <h2 class="font-semibold">SEO</h2>
+                <fieldset class="fieldset p-0">
+                  <label for="slug" class="fieldset-legend pb-1">Đường dẫn (slug)</label>
+                  <input id="slug" type="text" class="input input-sm w-full font-mono" />
+                  <p class="text-xs text-base-content/50 break-all" id="url-preview"></p>
+                </fieldset>
+                <fieldset class="fieldset p-0">
+                  <label for="meta-title" class="fieldset-legend pb-1 flex justify-between w-full">Meta title <span class="font-normal text-base-content/50"><span id="mt-count">0</span>/60</span></label>
+                  <input id="meta-title" type="text" class="input input-sm w-full" maxlength="70" placeholder="Mặc định dùng tiêu đề bài" />
+                </fieldset>
+                <fieldset class="fieldset p-0">
+                  <label for="meta-desc" class="fieldset-legend pb-1 flex justify-between w-full">Meta description <span class="font-normal text-base-content/50"><span id="md-count">0</span>/160</span></label>
+                  <textarea id="meta-desc" class="textarea textarea-sm w-full" rows="3" maxlength="200" placeholder="Mặc định dùng sapo"></textarea>
+                </fieldset>
+                <div>
+                  <p class="text-xs font-medium text-base-content/60 mb-1">Xem trước trên Google</p>
+                  <div class="rounded-box border border-base-300 p-3 font-[arial,sans-serif]">
+                    <p class="text-xs text-base-content/70 truncate" id="g-url"></p>
+                    <p class="text-[#1a0dab] text-lg leading-snug line-clamp-1" id="g-title"></p>
+                    <p class="text-sm text-base-content/70 line-clamp-2" id="g-desc"></p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===== SIDEBAR (giống articles.html) ===== -->
+    <div class="drawer-side z-30">
+      <label for="admin-drawer" aria-label="Đóng menu" class="drawer-overlay"></label>
+      <aside class="bg-base-100 border-r border-base-300 min-h-full w-64 flex flex-col">
+        <a href="dashboard.html" class="h-16 flex items-center px-6 font-serif text-xl font-bold border-b border-base-300">
+          <span class="text-primary">Ternal</span>Express
+          <span class="badge badge-xs badge-neutral ml-2 font-sans">Admin</span>
+        </a>
+        <ul class="menu w-full p-3 gap-1">
+          <li><a href="dashboard.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v4h-6zM14 13h6v6h-6zM4 15h6v4H4z"/></svg>Tổng quan</a></li>
+          <li class="menu-title mt-2">Nội dung</li>
+          <li><a href="articles.html" class="menu-active" aria-current="page">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2zM7 9h5M7 13h10M7 17h6"/></svg>Bài viết</a></li>
+          <li><a href="categories.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Danh mục</a></li>
+          <li class="menu-title mt-2">Cộng đồng</li>
+          <li><a href="comments.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>Bình luận</a></li>
+          <li><a href="reports.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Báo cáo vi phạm<span class="badge badge-sm badge-error">7</span></a></li>
+          <li class="menu-title mt-2">Hệ thống</li>
+          <li><a href="moderation-logs.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Kiểm duyệt AI</a></li>
+          <li><a href="users.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></svg>Người dùng</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast toast-end z-50" id="toast" aria-live="polite"></div>
+
+  <script type="module">
+    // TipTap v3 qua esm.sh. Khi lên Next.js: npm i @tiptap/react @tiptap/starter-kit @tiptap/extension-image @tiptap/extensions
+    import { Editor } from 'https://esm.sh/@tiptap/core@3';
+    import StarterKit from 'https://esm.sh/@tiptap/starter-kit@3';
+    import Image from 'https://esm.sh/@tiptap/extension-image@3';
+    import { Placeholder, CharacterCount } from 'https://esm.sh/@tiptap/extensions@3';
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const articleId = params.get('id');
+    // Demo: ?conflict=1 → lần lưu đầu tiên trả về 409 (người khác đã sửa bài)
+    let simulateConflict = params.has('conflict');
+
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+      $('toast').append(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+    const showAlert = (html, type = 'error') => {
+      $('page-alert').innerHTML = html ? `<div role="alert" class="alert alert-${type} alert-soft">${html}</div>` : '';
+      if (html) window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // ---------- Trạng thái bài ----------
+    const STATUS = {
+      DRAFT: ['Nháp', 'badge-ghost'], SCHEDULED: ['Hẹn giờ', 'badge-info badge-soft'],
+      PUBLISHED: ['Đã xuất bản', 'badge-success badge-soft'],
+    };
+    const doc = { status: 'DRAFT', version: null, tags: [], thumbnail: null };
+    let dirty = false;
+
+    const SAMPLE_HTML = `
+      <p>Sáng 14/12, chủ đầu tư tổ chức lễ thông xe toàn tuyến vành đai phía Đông, sớm hơn kế hoạch hai tháng. Tuyến có bốn làn xe cơ giới, hai làn xe hỗn hợp và ba cầu vượt tại các nút giao thường xuyên ùn tắc.</p>
+      <h2>Giảm tải cho các nút giao trọng điểm</h2>
+      <p>Kết quả mô phỏng giao thông cho thấy tuyến mới có thể hút khoảng <strong>30% lượng xe tải</strong> đang đi xuyên khu dân cư vào giờ cao điểm:</p>
+      <ul><li><p>Trục hướng tâm phía Đông, đoạn qua chợ đầu mối;</p></li><li><p>Nút giao cửa ngõ phía Bắc vào khu công nghiệp.</p></li></ul>
+      <blockquote><p>"Trước đây tôi mất gần một tiếng để qua đoạn này mỗi chiều. Sáng nay chỉ còn mười lăm phút", một tài xế xe tải cho biết.</p></blockquote>
+      <img src="https://picsum.photos/seed/te-body2/1200/675" alt="Phương tiện lưu thông trên cầu vượt mới">
+      <p>Người dân có thể xem sơ đồ phân luồng chi tiết <a href="https://example.com">tại đây</a>.</p>`;
+
+    // ---------- Editor ----------
+    $('editor').innerHTML = '';
+    const editor = new Editor({
+      element: $('editor'),
+      extensions: [
+        StarterKit.configure({ heading: { levels: [2, 3] }, link: { openOnClick: false, autolink: true } }),
+        Image,
+        Placeholder.configure({ placeholder: 'Bắt đầu viết nội dung bài...' }),
+        CharacterCount,
+      ],
+      content: articleId ? SAMPLE_HTML : '',
+      onUpdate: () => markDirty(),
+      onTransaction: () => updateToolbar(),
+    });
+
+    const commands = {
+      undo: (c) => c.undo(), redo: (c) => c.redo(),
+      h2: (c) => c.toggleHeading({ level: 2 }), h3: (c) => c.toggleHeading({ level: 3 }),
+      bold: (c) => c.toggleBold(), italic: (c) => c.toggleItalic(),
+      underline: (c) => c.toggleUnderline(), strike: (c) => c.toggleStrike(),
+      bulletList: (c) => c.toggleBulletList(), orderedList: (c) => c.toggleOrderedList(),
+      blockquote: (c) => c.toggleBlockquote(), hr: (c) => c.setHorizontalRule(),
+    };
+    const activeCheck = {
+      h2: ['heading', { level: 2 }], h3: ['heading', { level: 3 }], bold: ['bold'], italic: ['italic'],
+      underline: ['underline'], strike: ['strike'], bulletList: ['bulletList'], orderedList: ['orderedList'],
+      blockquote: ['blockquote'], link: ['link'],
+    };
+
+    function updateToolbar() {
+      for (const btn of $('toolbar').querySelectorAll('[data-cmd]')) {
+        const key = btn.dataset.cmd;
+        if (activeCheck[key]) {
+          const on = editor.isActive(...activeCheck[key]);
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on);
+        }
+      }
+      $('toolbar').querySelector('[data-cmd=undo]').disabled = !editor.can().undo();
+      $('toolbar').querySelector('[data-cmd=redo]').disabled = !editor.can().redo();
+      $('word-count').textContent = editor.storage.characterCount.words();
+      $('char-count').textContent = editor.storage.characterCount.characters();
+    }
+
+    function setLink() {
+      const prev = editor.getAttributes('link').href || '';
+      const url = prompt('Nhập liên kết (để trống để gỡ):', prev);
+      if (url === null) return;
+      if (!url.trim()) return editor.chain().focus().extendMarkRange('link').unsetLink().run();
+      if (!/^https?:\/\//i.test(url.trim())) return toast('Liên kết phải bắt đầu bằng http:// hoặc https://', 'error');
+      editor.chain().focus().extendMarkRange('link').setLink({ href: url.trim() }).run();
+    }
+
+    $('toolbar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cmd]');
+      if (!btn) return;
+      const key = btn.dataset.cmd;
+      if (key === 'link') return setLink();
+      if (key === 'image') return $('image-input').click();
+      commands[key](editor.chain().focus()).run();
+    });
+    editor.view.dom.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setLink(); }
+    });
+
+    // ---------- Upload ảnh (giả lập Cloudinary) ----------
+    // Luồng thật: POST /api/v1/media/signature → upload thẳng lên Cloudinary → nhận public_id
+    // → chèn URL có transformation f_auto,q_auto,w_1200. Ở đây dùng object URL để xem trước.
+    const validImage = (file) => {
+      if (!file) return false;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { toast('Chỉ nhận ảnh JPG, PNG hoặc WebP', 'error'); return false; }
+      if (file.size > 5 * 1024 * 1024) { toast('Ảnh vượt quá 5MB', 'error'); return false; }
+      return true;
+    };
+    const fakeUpload = (file, onProgress) => new Promise((resolve) => {
+      let p = 0;
+      const t = setInterval(() => {
+        p = Math.min(100, p + 25);
+        onProgress?.(p);
+        if (p === 100) { clearInterval(t); resolve({ publicId: `ternalexpress/${Date.now()}`, url: URL.createObjectURL(file) }); }
+      }, 150);
+    });
+
+    $('image-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!validImage(file)) return;
+      toast('Đang tải ảnh lên...', 'info');
+      const { url } = await fakeUpload(file);
+      const alt = prompt('Mô tả ảnh (alt):', '') ?? '';
+      editor.chain().focus().setImage({ src: url, alt }).run();
+    });
+
+    async function setThumbnail(file) {
+      if (!validImage(file)) return;
+      const bar = $('thumb-progress');
+      bar.classList.remove('hidden');
+      const res = await fakeUpload(file, (p) => (bar.value = p));
+      bar.classList.add('hidden');
+      doc.thumbnail = res;
+      $('thumb-preview').src = res.url;
+      $('thumb-preview').classList.remove('hidden');
+      $('thumb-actions').classList.replace('hidden', 'flex');
+      markDirty();
+    }
+    $('thumb-input').addEventListener('change', (e) => { setThumbnail(e.target.files[0]); e.target.value = ''; });
+    $('thumb-drop').addEventListener('dragover', (e) => { e.preventDefault(); e.currentTarget.classList.add('border-primary'); });
+    $('thumb-drop').addEventListener('dragleave', (e) => e.currentTarget.classList.remove('border-primary'));
+    $('thumb-drop').addEventListener('drop', (e) => { e.preventDefault(); e.currentTarget.classList.remove('border-primary'); setThumbnail(e.dataTransfer.files[0]); });
+    $('thumb-remove').addEventListener('click', () => {
+      doc.thumbnail = null;
+      $('thumb-preview').classList.add('hidden');
+      $('thumb-actions').classList.replace('flex', 'hidden');
+      markDirty();
+    });
+
+    // ---------- Tiêu đề, sapo, slug, SEO ----------
+    const autoGrow = (el) => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+    // Bỏ dấu tiếng Việt: "Đường vành đai" → "duong-vanh-dai". Backend phải dùng cùng quy tắc.
+    const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+    let slugEdited = false;
+
+    function updateSeo() {
+      const title = $('title').value.trim();
+      const slug = $('slug').value || 'duong-dan-bai-viet';
+      const url = `ternalexpress.vn/${slugify($('category').value || 'chuyen-muc')}/${slug}-${articleId ?? 'id'}`;
+      $('url-preview').textContent = url;
+      $('g-url').textContent = url.replaceAll('/', ' › ');
+      $('g-title').textContent = ($('meta-title').value || title || 'Tiêu đề bài viết') + ' - TernalExpress';
+      $('g-desc').textContent = $('meta-desc').value || $('sapo').value || 'Mô tả ngắn của bài viết sẽ hiển thị ở đây.';
+      $('mt-count').textContent = $('meta-title').value.length;
+      $('md-count').textContent = $('meta-desc').value.length;
+      $('mt-count').parentElement.classList.toggle('text-warning', $('meta-title').value.length > 60);
+      $('md-count').parentElement.classList.toggle('text-warning', $('meta-desc').value.length > 160);
+    }
+
+    $('title').addEventListener('input', (e) => {
+      autoGrow(e.target);
+      $('title-count').textContent = e.target.value.length;
+      if (!slugEdited) $('slug').value = slugify(e.target.value);
+      updateSeo(); markDirty();
+    });
+    $('sapo').addEventListener('input', (e) => { autoGrow(e.target); $('sapo-count').textContent = e.target.value.length; updateSeo(); markDirty(); });
+    $('slug').addEventListener('input', (e) => { slugEdited = true; updateSeo(); markDirty(); });
+    $('slug').addEventListener('blur', (e) => { e.target.value = slugify(e.target.value); updateSeo(); });
+    for (const id of ['meta-title', 'meta-desc', 'category', 'thumb-alt']) {
+      $(id).addEventListener('input', () => { updateSeo(); markDirty(); });
+    }
+
+    // ---------- Tag ----------
+    function renderTags() {
+      $('tag-box').querySelectorAll('.badge').forEach((b) => b.remove());
+      for (const tag of doc.tags) {
+        const b = document.createElement('span');
+        b.className = 'badge badge-sm badge-soft badge-primary gap-1';
+        b.textContent = tag;
+        const x = document.createElement('button');
+        x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', `Xóa tag ${tag}`);
+        x.onclick = () => { doc.tags = doc.tags.filter((t) => t !== tag); renderTags(); markDirty(); };
+        b.append(x);
+        $('tag-input').before(b);
+      }
+    }
+    $('tag-input').addEventListener('keydown', (e) => {
+      const v = e.target.value.trim().replace(/,$/, '').toLowerCase();
+      if ((e.key === 'Enter' || e.key === ',') && v) {
+        e.preventDefault();
+        if (doc.tags.length >= 10) return toast('Tối đa 10 tag', 'warning');
+        if (!doc.tags.includes(v)) doc.tags.push(v);
+        e.target.value = '';
+        renderTags(); markDirty();
+      } else if (e.key === 'Backspace' && !e.target.value && doc.tags.length) {
+        doc.tags.pop(); renderTags(); markDirty();
+      }
+    });
+
+    // ---------- Hẹn giờ ----------
+    const toLocalInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    document.querySelectorAll('[name=publishMode]').forEach((r) => r.addEventListener('change', () => {
+      const schedule = document.querySelector('[name=publishMode]:checked').value === 'schedule';
+      $('publishAt').classList.toggle('hidden', !schedule);
+      $('publishAt').min = toLocalInput(new Date());
+      if (schedule && !$('publishAt').value) $('publishAt').value = toLocalInput(new Date(Date.now() + 3600e3));
+      $('publish-btn').textContent = schedule ? 'Lên lịch xuất bản' : (doc.status === 'PUBLISHED' ? 'Cập nhật' : 'Xuất bản');
+      markDirty();
+    }));
+
+    // ---------- Lưu / xuất bản ----------
+    function markDirty() {
+      dirty = true;
+      $('save-status').textContent = 'Có thay đổi chưa lưu';
+      if ($('payload-box').open) renderPayload();
+    }
+    function renderStatus() {
+      const [label, cls] = STATUS[doc.status];
+      $('status-badge').className = `badge badge-sm ${cls}`;
+      $('status-badge').textContent = label;
+      $('version').textContent = doc.version ?? '–';
+      // Bài đã xuất bản không được hẹn giờ lại (sẽ vô tình gỡ bài khỏi trang)
+      document.querySelector('[name=publishMode]').closest('fieldset').classList.toggle('hidden', doc.status === 'PUBLISHED');
+    }
+
+    function buildPayload() {
+      const schedule = document.querySelector('[name=publishMode]:checked').value === 'schedule';
+      return {
+        version: doc.version, // optimistic locking: backend trả 409 nếu lệch
+        title: $('title').value.trim(),
+        sapo: $('sapo').value.trim(),
+        slug: $('slug').value,
+        categoryId: $('category').value || null,
+        tags: doc.tags,
+        thumbnail: doc.thumbnail ? { publicId: doc.thumbnail.publicId, alt: $('thumb-alt').value } : null,
+        publishAt: schedule ? new Date($('publishAt').value).toISOString() : null,
+        seo: { metaTitle: $('meta-title').value || null, metaDescription: $('meta-desc').value || null },
+        contentJson: editor.getJSON(), // nguồn gốc; backend tự sinh contentHtml (đã sanitize) và contentText
+      };
+    }
+    function renderPayload() {
+      const p = buildPayload();
+      $('payload').textContent = JSON.stringify(p, null, 2) + '\n\n// contentHtml (backend sẽ tự render + sanitize):\n' + editor.getHTML();
+    }
+    $('payload-box').addEventListener('toggle', (e) => e.target.open && renderPayload());
+
+    function validateForPublish(p) {
+      const errors = [];
+      if (!p.title) errors.push('Chưa có tiêu đề');
+      if (!p.sapo) errors.push('Chưa có sapo');
+      if (!p.categoryId) errors.push('Chưa chọn danh mục');
+      if (!p.thumbnail) errors.push('Chưa có ảnh đại diện');
+      if (editor.storage.characterCount.words() < 50) errors.push('Nội dung quá ngắn (tối thiểu 50 từ)');
+      if (p.publishAt && new Date(p.publishAt) <= new Date()) errors.push('Thời điểm hẹn giờ phải ở tương lai');
+      return errors;
+    }
+
+    let saving = false;
+    async function save(mode) {
+      if (saving) return;
+      const p = buildPayload();
+      if (mode === 'publish') {
+        const errors = validateForPublish(p);
+        if (errors.length) {
+          return showAlert(`<div><b>Chưa thể xuất bản:</b><ul class="list-disc pl-5 mt-1">${errors.map((e) => `<li>${e}</li>`).join('')}</ul></div>`, 'warning');
+        }
+      } else if (!p.title && editor.isEmpty) {
+        return toast('Bài trống, chưa có gì để lưu', 'warning');
+      }
+
+      saving = true;
+      showAlert('');
+      const btn = mode === 'publish' ? $('publish-btn') : document.querySelector('header [data-save=draft]');
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading loading-spinner loading-xs"></span> Đang lưu';
+      await new Promise((r) => setTimeout(r, 700)); // giả lập PUT /api/v1/admin/articles/{id}
+      btn.disabled = false;
+      btn.textContent = label;
+      saving = false;
+
+      if (simulateConflict) {
+        simulateConflict = false;
+        return showAlert(`<span><b>Xung đột phiên bản (409).</b> Bài này vừa được <b>Thanh Tâm</b> chỉnh sửa lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}. Thay đổi của bạn chưa được lưu.</span>
+          <div class="flex gap-2"><a href="article-history.html" class="btn btn-sm">So sánh</a><button class="btn btn-sm btn-error" onclick="location.reload()">Tải lại bản mới</button></div>`);
+      }
+
+      doc.version = (doc.version ?? 0) + 1;
+      if (mode === 'publish') doc.status = p.publishAt ? 'SCHEDULED' : 'PUBLISHED';
+      dirty = false;
+      renderStatus();
+      $('save-status').textContent = `Đã lưu lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+      if (mode === 'publish') {
+        $('publish-btn').textContent = doc.status === 'SCHEDULED' ? 'Cập nhật lịch' : 'Cập nhật';
+        toast(doc.status === 'SCHEDULED' ? `Đã lên lịch xuất bản lúc ${new Date(p.publishAt).toLocaleString('vi-VN')}` : 'Đã xuất bản bài viết');
+      } else {
+        toast('Đã lưu nháp');
+      }
+    }
+
+    document.querySelectorAll('[data-save]').forEach((b) => b.addEventListener('click', () => save(b.dataset.save)));
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save('draft'); }
+    });
+    // Autosave nháp mỗi 30 giây nếu có thay đổi (bài đã xuất bản thì không tự lưu đè)
+    setInterval(() => { if (dirty && doc.status === 'DRAFT' && $('title').value.trim()) save('draft'); }, 30000);
+    window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+
+    // ---------- Khởi tạo ----------
+    if (articleId) {
+      // Giả lập GET /api/v1/admin/articles/{id}
+      Object.assign(doc, { status: 'PUBLISHED', version: 7, tags: ['giao-thông', 'hạ-tầng', 'vành-đai'],
+        thumbnail: { publicId: 'ternalexpress/te-hero', url: 'https://picsum.photos/seed/te-hero/1200/675' } });
+      $('title').value = 'Tuyến vành đai mới thông xe sớm hai tháng, giảm ùn tắc cửa ngõ phía Đông';
+      $('sapo').value = 'Sau 18 tháng thi công, tuyến đường dài 12 km chính thức đưa vào khai thác, dự kiến giảm 30% lưu lượng xe qua các nút giao trọng điểm giờ cao điểm.';
+      $('slug').value = slugify($('title').value);
+      slugEdited = true; // bài đã xuất bản: không tự đổi slug theo tiêu đề để tránh gãy link
+      $('category').value = 'Thời sự';
+      $('thumb-alt').value = 'Toàn cảnh tuyến vành đai nhìn từ trên cao';
+      $('thumb-preview').src = doc.thumbnail.url;
+      $('thumb-preview').classList.remove('hidden');
+      $('thumb-actions').classList.replace('hidden', 'flex');
+      $('crumb').textContent = `#${articleId}`;
+      $('history-link').href = `article-history.html?id=${articleId}`;
+      $('publish-btn').textContent = 'Cập nhật';
+      document.title = 'Sửa bài viết - TernalExpress Admin';
+      $('save-status').textContent = 'Đã lưu';
+    }
+    $('title-count').textContent = $('title').value.length;
+    $('sapo-count').textContent = $('sapo').value.length;
+    const growAll = () => { autoGrow($('title')); autoGrow($('sapo')); };
+    growAll();
+    document.fonts.ready.then(growAll); // font serif tải xong làm đổi chiều cao dòng
+    window.addEventListener('resize', growAll);
+    renderTags(); renderStatus(); updateSeo(); updateToolbar();
+    dirty = false;
+    window.__editor = editor; // để debug trong console
+  </script>
+</body>
+</html>

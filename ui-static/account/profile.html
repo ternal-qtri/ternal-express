@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thông tin cá nhân - TernalExpress</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* CSS thuần: daisyUI CDN không đăng ký màu với Tailwind nên @apply text-primary không chạy */
+    .headline { font-family: var(--font-serif); font-weight: 700; line-height: 1.375; color: var(--color-base-content); transition: color .15s; }
+    .headline:hover { color: var(--color-primary); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+  </style>
+</head>
+<body class="bg-base-100 font-sans text-base-content">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 btn btn-sm btn-primary z-50">Bỏ qua tới nội dung</a>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="hidden md:block border-b border-base-200 text-xs text-base-content/70">
+    <div class="max-w-7xl mx-auto px-4 h-8 flex items-center justify-between">
+      <span id="today">Thứ Hai, 14/12/2026</span>
+      <div class="flex gap-4">
+        <a href="../index.html#latest" class="link link-hover">Mới nhất</a>
+        <a href="../search.html" class="link link-hover">Tìm kiếm nâng cao</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER (trạng thái đã đăng nhập) ===== -->
+  <header class="max-w-7xl mx-auto px-4">
+    <div class="navbar px-0 min-h-16 gap-2">
+      <div class="navbar-start gap-1">
+        <div class="dropdown lg:hidden">
+          <button tabindex="0" class="btn btn-ghost btn-square" aria-label="Mở menu danh mục">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-56 p-2 shadow-lg border border-base-200">
+            <li><a href="../category.html">Thời sự</a></li>
+            <li><a href="../category.html">Thế giới</a></li>
+            <li><a href="../category.html">Kinh doanh</a></li>
+            <li><a href="../category.html">Khoa học</a></li>
+            <li><a href="../category.html">Số hóa</a></li>
+            <li><a href="../category.html">Thể thao</a></li>
+            <li><a href="../category.html">Giải trí</a></li>
+            <li><a href="../category.html">Sức khỏe</a></li>
+            <li><a href="../category.html">Giáo dục</a></li>
+            <li><a href="../category.html">Du lịch</a></li>
+          </ul>
+        </div>
+        <a href="../index.html" class="flex items-baseline gap-0.5 font-serif text-2xl md:text-3xl font-bold tracking-tight" aria-label="TernalExpress - Trang chủ">
+          <span class="text-primary">Ternal</span><span>Express</span>
+        </a>
+      </div>
+
+      <div class="navbar-end gap-2 flex-1">
+        <form action="search.html" method="get" role="search" class="hidden sm:block w-full max-w-xs">
+          <label class="input input-sm w-full">
+            <svg class="size-4 opacity-60" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="Tìm kiếm tin tức..." aria-label="Tìm kiếm tin tức" />
+          </label>
+        </form>
+        <a href="../search.html" class="btn btn-ghost btn-square btn-sm sm:hidden" aria-label="Tìm kiếm">
+          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        </a>
+        <!-- Chưa đăng nhập thì thay khối dưới bằng: <a href="../login.html" class="btn btn-primary btn-sm">Đăng nhập</a> -->
+        <div class="dropdown dropdown-end">
+          <button tabindex="0" class="btn btn-ghost btn-circle avatar" aria-label="Tài khoản của tôi">
+            <div class="w-9 rounded-full"><img src="https://picsum.photos/seed/te-me/80/80" alt="" /></div>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-52 p-2 shadow-lg border border-base-200">
+            <li class="menu-title">Hoàng Nam</li>
+            <li><a href="../account/profile.html">Trang cá nhân</a></li>
+            <li><a href="../account/comments.html">Bình luận của tôi</a></li>
+            <li><a href="../login.html">Đăng xuất</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY NAV ===== -->
+  <nav class="sticky top-0 z-20 bg-base-100/95 backdrop-blur border-y border-base-200" aria-label="Danh mục">
+    <div class="max-w-7xl mx-auto px-4">
+      <ul class="flex gap-6 overflow-x-auto no-scrollbar whitespace-nowrap text-sm font-medium h-11 items-center">
+        <li><a href="../index.html" class="hover:text-primary" title="Trang chủ">
+          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+        </a></li>
+        <li><a href="../category.html" class="hover:text-primary">Thời sự</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Thế giới</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Kinh doanh</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Khoa học</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Số hóa</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Thể thao</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Giải trí</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Sức khỏe</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Giáo dục</a></li>
+        <li><a href="../category.html" class="hover:text-primary">Du lịch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="max-w-5xl mx-auto px-4 py-6 md:py-10">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="avatar"><div class="w-14 rounded-full"><img src="https://picsum.photos/seed/te-me/112/112" alt="" data-me-avatar /></div></div>
+      <div>
+        <p class="font-serif text-xl font-bold" data-me-name>Hoàng Nam</p>
+        <p class="text-sm text-base-content/60">@hoangnam · Thành viên từ 15/09/2026</p>
+      </div>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside class="lg:w-56 shrink-0">
+        <nav aria-label="Tài khoản" class="overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0">
+          <ul class="menu menu-horizontal lg:menu-vertical flex-nowrap w-max lg:w-full p-0 gap-1">
+            <li><a href="profile.html" class="menu-active" aria-current="page"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Thông tin cá nhân</a></li>
+            <li><a href="sessions.html"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Mật khẩu & đăng nhập</a></li>
+            <li><a href="comments.html"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12M3 12c0-4.4 4-8 9-8s9 3.6 9 8-4 8-9 8c-1.3 0-2.6-.2-3.7-.7L3 20l1.4-3.6C3.5 15.1 3 13.6 3 12Z"/></svg>Bình luận của tôi</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <div class="flex-1 min-w-0 flex flex-col gap-6">
+        <section class="card bg-base-100 border border-base-300" aria-labelledby="info-title">
+          <form class="card-body gap-4" id="profile-form" novalidate>
+            <h1 id="info-title" class="card-title">Thông tin cá nhân</h1>
+
+            <div class="flex items-center gap-4">
+              <div class="avatar"><div class="w-20 rounded-full ring-1 ring-base-300"><img id="avatar-preview" src="https://picsum.photos/seed/te-me/160/160" alt="Ảnh đại diện hiện tại" /></div></div>
+              <div class="flex flex-col gap-1">
+                <label class="btn btn-sm btn-outline w-fit">
+                  Đổi ảnh
+                  <input type="file" id="avatar-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                </label>
+                <p class="text-xs text-base-content/60">JPG, PNG hoặc WebP, tối đa 2 MB. Ảnh được cắt vuông.</p>
+                <p class="text-xs text-error hidden" id="avatar-error"></p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <fieldset class="fieldset p-0">
+                <label for="p-name" class="fieldset-legend pb-1">Tên hiển thị</label>
+                <input id="p-name" type="text" class="input w-full" value="Hoàng Nam" maxlength="50" autocomplete="name" />
+                <p class="text-xs text-error hidden" data-error-for="p-name"></p>
+                <p class="text-xs text-base-content/60">Hiện cạnh bình luận của bạn.</p>
+              </fieldset>
+              <fieldset class="fieldset p-0">
+                <label for="p-username" class="fieldset-legend pb-1">Tên đăng nhập</label>
+                <input id="p-username" type="text" class="input w-full" value="hoangnam" disabled />
+                <p class="text-xs text-base-content/60">Không đổi được sau khi đăng ký.</p>
+              </fieldset>
+              <fieldset class="fieldset p-0 sm:col-span-2">
+                <label for="p-email" class="fieldset-legend pb-1">Email</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="p-email" type="email" class="input flex-1 min-w-52" value="hoangnam@example.com" disabled />
+                  <span class="badge badge-success badge-soft">Đã xác minh</span>
+                </div>
+                <p class="text-xs text-base-content/60">Muốn đổi email, hãy liên hệ quản trị viên. (Đổi email cần xác minh lại, chưa nằm trong phạm vi đồ án.)</p>
+              </fieldset>
+            </div>
+
+            <div class="card-actions justify-end">
+              <button type="submit" class="btn btn-primary" id="save-btn" disabled>Lưu thay đổi</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card bg-base-100 border border-base-300" aria-labelledby="linked-title">
+          <div class="card-body gap-3">
+            <h2 id="linked-title" class="card-title text-base">Tài khoản liên kết</h2>
+            <div class="flex items-center gap-3">
+              <svg class="size-6 shrink-0" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+              <div class="flex-1 min-w-0">
+                <p class="font-medium">Google</p>
+                <p class="text-sm text-base-content/60" id="google-status">Chưa liên kết. Liên kết để đăng nhập bằng Google bằng chính tài khoản này.</p>
+              </div>
+              <a href="/oauth2/authorization/google?link=1" class="btn btn-sm btn-outline" id="google-btn">Liên kết</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card bg-base-100 border border-error/40" aria-labelledby="danger-title">
+          <div class="card-body gap-3">
+            <h2 id="danger-title" class="card-title text-base text-error">Xóa tài khoản</h2>
+            <p class="text-sm text-base-content/80">Tài khoản và thông tin cá nhân sẽ bị xóa vĩnh viễn. Bình luận của bạn vẫn giữ lại để không làm đứt mạch thảo luận nhưng hiện tên <b>“Người dùng đã xóa”</b>.</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-sm btn-error btn-outline" onclick="$('delete-modal').showModal()">Xóa tài khoản…</button>
+            </div>
+          </div>
+        </section>
+
+        <dialog id="delete-modal" class="modal">
+          <form method="dialog" class="modal-box" id="delete-form" novalidate>
+            <h3 class="text-lg font-bold">Xóa vĩnh viễn tài khoản?</h3>
+            <p class="text-sm mt-2">Không thể hoàn tác. Gõ <b class="font-mono">hoangnam</b> để xác nhận.</p>
+            <input id="d-confirm" type="text" class="input w-full mt-3 font-mono" autocomplete="off" aria-label="Gõ tên đăng nhập để xác nhận" />
+            <fieldset class="fieldset p-0 mt-2">
+              <label for="d-password" class="fieldset-legend pb-1">Mật khẩu hiện tại</label>
+              <input id="d-password" type="password" class="input w-full" autocomplete="current-password" />
+              <p class="text-xs text-error hidden" data-error-for="d-password"></p>
+            </fieldset>
+            <div class="modal-action">
+              <button type="button" class="btn btn-ghost" onclick="$('delete-modal').close()">Hủy</button>
+              <button type="submit" class="btn btn-error" id="d-submit" disabled>Xóa tài khoản</button>
+            </div>
+          </form>
+          <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+        </dialog>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="toast toast-end z-50" id="toast" aria-live="polite"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-base-200 mt-12">
+    <div class="footer sm:footer-horizontal max-w-7xl mx-auto px-4 py-10 text-sm">
+      <aside>
+        <a href="../index.html" class="font-serif text-2xl font-bold"><span class="text-primary">Ternal</span>Express</a>
+        <p class="text-base-content/70 max-w-xs">Dự án học tập: trang tin tức xây dựng với Spring Boot, Next.js, MongoDB, Elasticsearch và Redis.</p>
+      </aside>
+      <nav>
+        <h6 class="footer-title">Danh mục</h6>
+        <a href="../category.html" class="link link-hover">Thời sự</a>
+        <a href="../category.html" class="link link-hover">Thế giới</a>
+        <a href="../category.html" class="link link-hover">Kinh doanh</a>
+        <a href="../category.html" class="link link-hover">Thể thao</a>
+      </nav>
+      <nav>
+        <h6 class="footer-title">Tài khoản</h6>
+        <a href="../login.html" class="link link-hover">Đăng nhập</a>
+        <a href="../register.html" class="link link-hover">Đăng ký</a>
+        <a href="../account/profile.html" class="link link-hover">Trang cá nhân</a>
+      </nav>
+    </div>
+    <div class="border-t border-base-300 text-center text-xs text-base-content/60 py-4">© 2026 TernalExpress. Nội dung chỉ mang tính minh họa.</div>
+  </footer>
+
+  <script>
+    // JS chỉ để mô phỏng tương tác UI; logic thật sẽ nằm ở Next.js + backend.
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    $('today').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+      $('toast').append(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+    // Mobile: menu tài khoản cuộn ngang, đưa mục đang mở vào tầm nhìn
+    document.querySelector('aside .menu-active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    // Hiện lỗi dưới một ô nhập; msg rỗng là xóa lỗi
+    const setErr = (id, msg) => {
+      const p = document.querySelector(`[data-error-for="${id}"]`);
+      p.textContent = msg;
+      p.classList.toggle('hidden', !msg);
+      $(id).classList.toggle('input-error', !!msg);
+      $(id).setAttribute('aria-invalid', !!msg);
+    };
+
+    // Giả lập PATCH /api/v1/me { displayName } và POST /api/v1/me/avatar (backend đẩy lên Cloudinary)
+    const initial = $('p-name').value;
+    $('p-name').addEventListener('input', () => { $('save-btn').disabled = $('p-name').value === initial; });
+    $('profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('p-name').value.trim();
+      if (name.length < 2) return setErr('p-name', 'Tên hiển thị cần ít nhất 2 ký tự.');
+      setErr('p-name', '');
+      document.querySelectorAll('[data-me-name], .menu-title').forEach((el) => { el.textContent = name; });
+      $('save-btn').disabled = true;
+      toast('Đã lưu thông tin');
+    });
+
+    $('avatar-input').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      const err = !f ? '' : !['image/jpeg', 'image/png', 'image/webp'].includes(f.type) ? 'Chỉ nhận JPG, PNG hoặc WebP.'
+        : f.size > 2 * 1024 * 1024 ? 'Ảnh lớn hơn 2 MB.' : '';
+      $('avatar-error').textContent = err;
+      $('avatar-error').classList.toggle('hidden', !err);
+      if (!f || err) return;
+      const url = URL.createObjectURL(f);
+      document.querySelectorAll('#avatar-preview, [data-me-avatar], header .avatar img').forEach((img) => { img.src = url; });
+      toast('Đã cập nhật ảnh đại diện');
+    });
+
+    // Bật nút xóa chỉ khi gõ đúng username; mật khẩu "sai" để thử lỗi 401
+    $('d-confirm').addEventListener('input', (e) => { $('d-submit').disabled = e.target.value.trim() !== 'hoangnam'; });
+    $('delete-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pw = $('d-password').value;
+      if (!pw) return setErr('d-password', 'Vui lòng nhập mật khẩu.');
+      if (pw === 'sai') return setErr('d-password', 'Mật khẩu không đúng.');
+      location.href = '../index.html';
+    });
+    $('delete-modal').addEventListener('close', () => {
+      $('d-confirm').value = ''; $('d-password').value = ''; $('d-submit').disabled = true; setErr('d-password', '');
+    });
+
+  </script>
+</body>
+</html>

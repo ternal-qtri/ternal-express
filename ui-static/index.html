@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TernalExpress - Tin tức 24h</title>
+  <meta name="description" content="TernalExpress: tin tức thời sự, thế giới, kinh doanh, khoa học, thể thao cập nhật liên tục." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* CSS thuần: daisyUI CDN không đăng ký màu với Tailwind nên @apply text-primary không chạy */
+    .headline { font-family: var(--font-serif); font-weight: 700; line-height: 1.375; color: var(--color-base-content); transition: color .15s; }
+    .headline:hover { color: var(--color-primary); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-base-100 font-sans text-base-content">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 btn btn-sm btn-primary z-50">Bỏ qua tới nội dung</a>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="hidden md:block border-b border-base-200 text-xs text-base-content/70">
+    <div class="max-w-7xl mx-auto px-4 h-8 flex items-center justify-between">
+      <span id="today">Thứ Hai, 14/12/2026</span>
+      <div class="flex gap-4">
+        <a href="#latest" class="link link-hover">Mới nhất</a>
+        <a href="search.html" class="link link-hover">Tìm kiếm nâng cao</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="max-w-7xl mx-auto px-4">
+    <div class="navbar px-0 min-h-16 gap-2">
+      <div class="navbar-start gap-1">
+        <!-- Menu danh mục cho mobile -->
+        <div class="dropdown lg:hidden">
+          <button tabindex="0" class="btn btn-ghost btn-square" aria-label="Mở menu danh mục">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-56 p-2 shadow-lg border border-base-200">
+            <li><a href="category.html">Thời sự</a></li>
+            <li><a href="category.html">Thế giới</a></li>
+            <li><a href="category.html">Kinh doanh</a></li>
+            <li><a href="category.html">Khoa học</a></li>
+            <li><a href="category.html">Số hóa</a></li>
+            <li><a href="category.html">Thể thao</a></li>
+            <li><a href="category.html">Giải trí</a></li>
+            <li><a href="category.html">Sức khỏe</a></li>
+            <li><a href="category.html">Giáo dục</a></li>
+            <li><a href="category.html">Du lịch</a></li>
+          </ul>
+        </div>
+        <a href="index.html" class="flex items-baseline gap-0.5 font-serif text-2xl md:text-3xl font-bold tracking-tight" aria-label="TernalExpress - Trang chủ">
+          <span class="text-primary">Ternal</span><span>Express</span>
+        </a>
+      </div>
+
+      <div class="navbar-end gap-2 flex-1">
+        <form action="search.html" method="get" role="search" class="hidden sm:block w-full max-w-xs">
+          <label class="input input-sm w-full">
+            <svg class="size-4 opacity-60" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="Tìm kiếm tin tức..." aria-label="Tìm kiếm tin tức" />
+          </label>
+        </form>
+        <a href="search.html" class="btn btn-ghost btn-square btn-sm sm:hidden" aria-label="Tìm kiếm">
+          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        </a>
+        <a href="login.html" class="btn btn-primary btn-sm">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY NAV ===== -->
+  <nav class="sticky top-0 z-20 bg-base-100/95 backdrop-blur border-y border-base-200" aria-label="Danh mục">
+    <div class="max-w-7xl mx-auto px-4">
+      <ul class="flex gap-6 overflow-x-auto no-scrollbar whitespace-nowrap text-sm font-medium h-11 items-center">
+        <li><a href="index.html" class="text-primary" aria-current="page" title="Trang chủ">
+          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+        </a></li>
+        <li><a href="category.html" class="hover:text-primary">Thời sự</a></li>
+        <li><a href="category.html" class="hover:text-primary">Thế giới</a></li>
+        <li><a href="category.html" class="hover:text-primary">Kinh doanh</a></li>
+        <li><a href="category.html" class="hover:text-primary">Khoa học</a></li>
+        <li><a href="category.html" class="hover:text-primary">Số hóa</a></li>
+        <li><a href="category.html" class="hover:text-primary">Thể thao</a></li>
+        <li><a href="category.html" class="hover:text-primary">Giải trí</a></li>
+        <li><a href="category.html" class="hover:text-primary">Sức khỏe</a></li>
+        <li><a href="category.html" class="hover:text-primary">Giáo dục</a></li>
+        <li><a href="category.html" class="hover:text-primary">Du lịch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="max-w-7xl mx-auto px-4 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- ===== CỘT CHÍNH ===== -->
+      <div class="lg:col-span-8">
+
+        <!-- Tin chính -->
+        <article class="grid md:grid-cols-5 gap-4 pb-6 border-b border-base-200">
+          <a href="article.html" class="md:col-span-3 block overflow-hidden rounded-box">
+            <img src="https://picsum.photos/seed/te-hero/960/540" alt="Cầu vượt mới trên tuyến vành đai" class="w-full aspect-video object-cover hover:scale-105 transition-transform duration-500" />
+          </a>
+          <div class="md:col-span-2 flex flex-col gap-2">
+            <a href="category.html" class="text-xs font-semibold uppercase tracking-wide text-primary">Thời sự</a>
+            <h1 class="text-2xl"><a href="article.html" class="headline">Tuyến vành đai mới thông xe sớm hai tháng, giảm ùn tắc cửa ngõ phía Đông</a></h1>
+            <p class="text-sm text-base-content/80 leading-relaxed">Sau 18 tháng thi công, tuyến đường dài 12 km chính thức đưa vào khai thác, dự kiến giảm 30% lưu lượng xe qua các nút giao trọng điểm giờ cao điểm.</p>
+            <div class="text-xs text-base-content/60 mt-auto flex items-center gap-3">
+              <span>2 giờ trước</span>
+              <span class="flex items-center gap-1"><svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>128</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tin phụ -->
+        <div class="grid sm:grid-cols-3 gap-5 py-6 border-b border-base-200">
+          <article class="flex flex-col gap-2">
+            <a href="article.html" class="block overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-s1/480/270" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+            <h2 class="text-base"><a href="article.html" class="headline">Giá vàng trong nước lập đỉnh mới, chênh lệch với thế giới thu hẹp</a></h2>
+            <span class="text-xs text-base-content/60">Kinh doanh · 3 giờ trước</span>
+          </article>
+          <article class="flex flex-col gap-2">
+            <a href="article.html" class="block overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-s2/480/270" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+            <h2 class="text-base"><a href="article.html" class="headline">Đội tuyển quốc gia công bố danh sách 26 cầu thủ dự giải khu vực</a></h2>
+            <span class="text-xs text-base-content/60">Thể thao · 4 giờ trước</span>
+          </article>
+          <article class="flex flex-col gap-2">
+            <a href="article.html" class="block overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-s3/480/270" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+            <h2 class="text-base"><a href="article.html" class="headline">Nhóm nghiên cứu trẻ phát triển cảm biến đo độ mặn giá rẻ cho nông dân</a></h2>
+            <span class="text-xs text-base-content/60">Khoa học · 5 giờ trước</span>
+          </article>
+        </div>
+
+        <!-- Tin mới nhất -->
+        <section id="latest" class="pt-6" aria-labelledby="latest-title">
+          <h2 id="latest-title" class="text-lg font-bold border-l-4 border-primary pl-3 mb-4">Tin mới nhất</h2>
+
+          <div class="divide-y divide-base-200">
+            <article class="flex gap-4 py-4">
+              <a href="article.html" class="shrink-0 w-32 sm:w-48 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-l1/400/240" alt="" class="w-full aspect-[5/3] object-cover" loading="lazy" /></a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 class="text-base sm:text-lg"><a href="article.html" class="headline">Ngân hàng đồng loạt giảm lãi suất cho vay mua nhà cuối năm</a></h3>
+                <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">Nhiều ngân hàng thương mại công bố gói vay ưu đãi với lãi suất cố định 12 tháng đầu, áp dụng cho khách hàng mua nhà lần đầu.</p>
+                <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">Kinh doanh</a> · 32 phút trước · 45 bình luận</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 py-4">
+              <a href="article.html" class="shrink-0 w-32 sm:w-48 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-l2/400/240" alt="" class="w-full aspect-[5/3] object-cover" loading="lazy" /></a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 class="text-base sm:text-lg"><a href="article.html" class="headline">Điện thoại gập thế hệ mới giảm 20% trọng lượng, pin dùng hai ngày</a></h3>
+                <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">Mẫu máy dùng bản lề hợp kim titan và màn hình phụ lớn hơn, hướng tới người dùng phổ thông với mức giá dễ tiếp cận hơn.</p>
+                <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">Số hóa</a> · 1 giờ trước · 12 bình luận</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 py-4">
+              <a href="article.html" class="shrink-0 w-32 sm:w-48 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-l3/400/240" alt="" class="w-full aspect-[5/3] object-cover" loading="lazy" /></a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 class="text-base sm:text-lg"><a href="article.html" class="headline">Hội nghị khí hậu khu vực thống nhất lộ trình cắt giảm khí thải đến 2035</a></h3>
+                <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">Các nước tham dự cam kết tăng tỷ trọng năng lượng tái tạo và lập quỹ hỗ trợ chuyển đổi cho các nền kinh tế đang phát triển.</p>
+                <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">Thế giới</a> · 1 giờ trước · 8 bình luận</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 py-4">
+              <a href="article.html" class="shrink-0 w-32 sm:w-48 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-l4/400/240" alt="" class="w-full aspect-[5/3] object-cover" loading="lazy" /></a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 class="text-base sm:text-lg"><a href="article.html" class="headline">Bộ đề xuất bỏ thi giữa kỳ, tăng đánh giá thường xuyên ở bậc THCS</a></h3>
+                <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">Dự thảo mới cho phép giáo viên linh hoạt hình thức kiểm tra, giảm áp lực điểm số cho học sinh.</p>
+                <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">Giáo dục</a> · 2 giờ trước · 230 bình luận</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 py-4">
+              <a href="article.html" class="shrink-0 w-32 sm:w-48 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-l5/400/240" alt="" class="w-full aspect-[5/3] object-cover" loading="lazy" /></a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 class="text-base sm:text-lg"><a href="article.html" class="headline">Năm thói quen buổi sáng giúp ổn định huyết áp theo khuyến nghị bác sĩ</a></h3>
+                <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">Uống đủ nước, vận động nhẹ và hạn chế muối trong bữa sáng là những thay đổi đơn giản nhưng hiệu quả.</p>
+                <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">Sức khỏe</a> · 3 giờ trước · 19 bình luận</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 py-4">
+              <a href="article.html" class="shrink-0 w-32 sm:w-48 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/te-l6/400/240" alt="" class="w-full aspect-[5/3] object-cover" loading="lazy" /></a>
+              <div class="flex flex-col gap-1 min-w-0">
+                <h3 class="text-base sm:text-lg"><a href="article.html" class="headline">Làng chài ven biển hút khách nhờ tour ngắm bình minh trên thuyền thúng</a></h3>
+                <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">Người dân địa phương tự tổ chức dịch vụ, giữ được nét sinh hoạt truyền thống mà vẫn tăng thu nhập.</p>
+                <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">Du lịch</a> · 4 giờ trước · 6 bình luận</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="text-center pt-4">
+            <button type="button" class="btn btn-outline btn-primary btn-wide">Xem thêm tin</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== SIDEBAR ===== -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <section class="card border border-base-200" aria-labelledby="most-read-title">
+          <div class="card-body p-5">
+            <h2 id="most-read-title" class="card-title text-lg border-l-4 border-primary pl-3">Đọc nhiều</h2>
+            <ol class="divide-y divide-base-200">
+              <li class="flex gap-3 py-3"><span class="font-serif text-3xl font-bold text-primary/40 w-7 shrink-0">1</span><a href="article.html" class="headline text-sm">Bộ đề xuất bỏ thi giữa kỳ, tăng đánh giá thường xuyên ở bậc THCS</a></li>
+              <li class="flex gap-3 py-3"><span class="font-serif text-3xl font-bold text-primary/40 w-7 shrink-0">2</span><a href="article.html" class="headline text-sm">Tuyến vành đai mới thông xe sớm hai tháng, giảm ùn tắc cửa ngõ phía Đông</a></li>
+              <li class="flex gap-3 py-3"><span class="font-serif text-3xl font-bold text-primary/40 w-7 shrink-0">3</span><a href="article.html" class="headline text-sm">Giá vàng trong nước lập đỉnh mới, chênh lệch với thế giới thu hẹp</a></li>
+              <li class="flex gap-3 py-3"><span class="font-serif text-3xl font-bold text-primary/40 w-7 shrink-0">4</span><a href="article.html" class="headline text-sm">Ngân hàng đồng loạt giảm lãi suất cho vay mua nhà cuối năm</a></li>
+              <li class="flex gap-3 py-3"><span class="font-serif text-3xl font-bold text-primary/40 w-7 shrink-0">5</span><a href="article.html" class="headline text-sm">Đội tuyển quốc gia công bố danh sách 26 cầu thủ dự giải khu vực</a></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="card border border-base-200" aria-labelledby="trending-title">
+          <div class="card-body p-5">
+            <h2 id="trending-title" class="card-title text-lg border-l-4 border-primary pl-3">Xu hướng tìm kiếm</h2>
+            <div class="flex flex-wrap gap-2">
+              <a href="search.html?q=gi%C3%A1+v%C3%A0ng" class="badge badge-outline hover:badge-primary">giá vàng</a>
+              <a href="search.html?q=l%C3%A3i+su%E1%BA%A5t" class="badge badge-outline hover:badge-primary">lãi suất</a>
+              <a href="search.html?q=v%C3%A0nh+%C4%91ai" class="badge badge-outline hover:badge-primary">vành đai</a>
+              <a href="search.html?q=thi+gi%E1%BB%AFa+k%E1%BB%B3" class="badge badge-outline hover:badge-primary">thi giữa kỳ</a>
+              <a href="search.html?q=%C4%91%E1%BB%99i+tuy%E1%BB%83n" class="badge badge-outline hover:badge-primary">đội tuyển</a>
+              <a href="search.html?q=th%E1%BB%9Di+ti%E1%BA%BFt" class="badge badge-outline hover:badge-primary">thời tiết</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card bg-primary text-primary-content">
+          <div class="card-body p-5">
+            <h2 class="card-title">Tham gia thảo luận</h2>
+            <p class="text-sm opacity-90">Đăng nhập để bình luận, bày tỏ ý kiến và theo dõi các chủ đề bạn quan tâm.</p>
+            <div class="card-actions">
+              <a href="login.html" class="btn btn-sm bg-base-100 text-primary border-0">Đăng nhập</a>
+              <a href="register.html" class="btn btn-sm btn-ghost">Tạo tài khoản</a>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ===== KHỐI THEO DANH MỤC ===== -->
+    <div class="grid md:grid-cols-3 gap-8 mt-10 pt-8 border-t-2 border-base-content/80">
+      <section aria-labelledby="cat-tg">
+        <h2 id="cat-tg" class="font-bold text-lg mb-3"><a href="category.html" class="hover:text-primary">Thế giới ›</a></h2>
+        <a href="article.html" class="block overflow-hidden rounded-box mb-2"><img src="https://picsum.photos/seed/te-c1/480/270" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+        <h3 class="text-base mb-3"><a href="article.html" class="headline">Hội nghị khí hậu khu vực thống nhất lộ trình cắt giảm khí thải đến 2035</a></h3>
+        <ul class="flex flex-col gap-2 text-sm border-t border-base-200 pt-3">
+          <li><a href="article.html" class="hover:text-primary">Thị trường chứng khoán châu Á tăng điểm phiên đầu tuần</a></li>
+          <li><a href="article.html" class="hover:text-primary">Bão lớn đổ bộ quần đảo phía Nam, hàng nghìn người sơ tán</a></li>
+          <li><a href="article.html" class="hover:text-primary">Hãng hàng không mở đường bay thẳng tới Bắc Âu</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="cat-kd">
+        <h2 id="cat-kd" class="font-bold text-lg mb-3"><a href="category.html" class="hover:text-primary">Kinh doanh ›</a></h2>
+        <a href="article.html" class="block overflow-hidden rounded-box mb-2"><img src="https://picsum.photos/seed/te-c2/480/270" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+        <h3 class="text-base mb-3"><a href="article.html" class="headline">Xuất khẩu nông sản cán mốc kỷ lục nhờ thị trường mới</a></h3>
+        <ul class="flex flex-col gap-2 text-sm border-t border-base-200 pt-3">
+          <li><a href="article.html" class="hover:text-primary">Giá xăng dự kiến giảm nhẹ trong kỳ điều hành tới</a></li>
+          <li><a href="article.html" class="hover:text-primary">Doanh nghiệp bán lẻ tăng tốc mở cửa hàng tiện lợi</a></li>
+          <li><a href="article.html" class="hover:text-primary">Startup logistics gọi vốn thành công vòng Series A</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="cat-tt">
+        <h2 id="cat-tt" class="font-bold text-lg mb-3"><a href="category.html" class="hover:text-primary">Thể thao ›</a></h2>
+        <a href="article.html" class="block overflow-hidden rounded-box mb-2"><img src="https://picsum.photos/seed/te-c3/480/270" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+        <h3 class="text-base mb-3"><a href="article.html" class="headline">Vận động viên trẻ phá kỷ lục quốc gia môn bơi 200 m tự do</a></h3>
+        <ul class="flex flex-col gap-2 text-sm border-t border-base-200 pt-3">
+          <li><a href="article.html" class="hover:text-primary">CLB thủ đô chiêu mộ thành công tiền đạo ngoại binh</a></li>
+          <li><a href="article.html" class="hover:text-primary">Giải chạy marathon thành phố thu hút 15.000 người</a></li>
+          <li><a href="article.html" class="hover:text-primary">Tuyển bóng chuyền nữ giành vé dự giải châu lục</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-base-200 mt-12">
+    <div class="footer sm:footer-horizontal max-w-7xl mx-auto px-4 py-10 text-sm">
+      <aside>
+        <a href="index.html" class="font-serif text-2xl font-bold"><span class="text-primary">Ternal</span>Express</a>
+        <p class="text-base-content/70 max-w-xs">Dự án học tập: trang tin tức xây dựng với Spring Boot, Next.js, MongoDB, Elasticsearch và Redis.</p>
+      </aside>
+      <nav>
+        <h6 class="footer-title">Danh mục</h6>
+        <a href="category.html" class="link link-hover">Thời sự</a>
+        <a href="category.html" class="link link-hover">Thế giới</a>
+        <a href="category.html" class="link link-hover">Kinh doanh</a>
+        <a href="category.html" class="link link-hover">Thể thao</a>
+      </nav>
+      <nav>
+        <h6 class="footer-title">Tài khoản</h6>
+        <a href="login.html" class="link link-hover">Đăng nhập</a>
+        <a href="register.html" class="link link-hover">Đăng ký</a>
+        <a href="account/profile.html" class="link link-hover">Trang cá nhân</a>
+      </nav>
+    </div>
+    <div class="border-t border-base-300 text-center text-xs text-base-content/60 py-4">© 2026 TernalExpress. Nội dung chỉ mang tính minh họa.</div>
+  </footer>
+
+  <script>
+    // Ngày hiện tại ở top bar
+    document.getElementById('today').textContent =
+      new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  </script>
+</body>
+</html>

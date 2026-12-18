@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục - TernalExpress Admin</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* Menu thao tác tự lật lên trên khi sát đáy màn hình */
+    [popover].dropdown { position-try-fallbacks: flip-block; }
+  </style>
+</head>
+<body class="font-sans text-base-content">
+  <!-- ===== LAYOUT ADMIN: drawer (sidebar luôn mở từ lg) ===== -->
+  <div class="drawer lg:drawer-open">
+    <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+    <div class="drawer-content flex flex-col min-h-screen bg-base-200">
+      <!-- Topbar -->
+      <header class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-20 px-4 gap-2">
+        <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Mở menu quản trị">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
+        <div class="breadcrumbs text-sm flex-1 min-w-0">
+          <ul>
+            <li><a href="dashboard.html">Quản trị</a></li>
+            <li>Danh mục</li>
+          </ul>
+        </div>
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm hidden sm:inline-flex">Xem trang ↗</a>
+        <div class="dropdown dropdown-end">
+          <button tabindex="0" class="btn btn-ghost btn-sm gap-2 px-1 sm:px-2" aria-label="Tài khoản">
+            <div class="avatar"><div class="w-7 rounded-full"><img src="https://picsum.photos/seed/te-admin/64/64" alt="" /></div></div>
+            <span class="hidden sm:inline">Thanh Tâm</span>
+            <span class="badge badge-sm badge-soft badge-error hidden sm:inline-flex">Admin</span>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-48 p-2 shadow-lg border border-base-200">
+            <li><a href="../account/profile.html">Trang cá nhân</a></li>
+            <li><a href="../login.html">Đăng xuất</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold">Danh mục</h1>
+            <p class="text-sm text-base-content/60">Thứ tự ở đây là thứ tự hiển thị trên thanh menu của trang chủ.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-btn">
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            Thêm danh mục
+          </button>
+        </div>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="overflow-x-auto">
+            <table class="table table-sm md:table-md">
+              <thead>
+                <tr>
+                  <th class="w-24">Thứ tự</th>
+                  <th>Danh mục</th>
+                  <th class="hidden md:table-cell">Đường dẫn</th>
+                  <th class="text-right">Số bài</th>
+                  <th>Hiển thị</th>
+                  <th class="w-24"><span class="sr-only">Thao tác</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="drawer-side z-30">
+      <label for="admin-drawer" aria-label="Đóng menu" class="drawer-overlay"></label>
+      <aside class="bg-base-100 border-r border-base-300 min-h-full w-64 flex flex-col">
+        <a href="dashboard.html" class="h-16 flex items-center px-6 font-serif text-xl font-bold border-b border-base-300">
+          <span class="text-primary">Ternal</span>Express
+          <span class="badge badge-xs badge-neutral ml-2 font-sans">Admin</span>
+        </a>
+        <ul class="menu w-full p-3 gap-1">
+          <li><a href="dashboard.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v4h-6zM14 13h6v6h-6zM4 15h6v4H4z"/></svg>Tổng quan</a></li>
+
+          <li class="menu-title mt-2">Nội dung</li>
+          <li><a href="articles.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2zM7 9h5M7 13h10M7 17h6"/></svg>Bài viết</a></li>
+          <li><a href="categories.html" class="menu-active" aria-current="page">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Danh mục</a></li>
+
+          <li class="menu-title mt-2">Cộng đồng</li>
+          <li><a href="comments.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>Bình luận</a></li>
+          <li><a href="reports.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Báo cáo vi phạm<span class="badge badge-sm badge-error">4</span></a></li>
+
+          <!-- Chỉ ADMIN thấy nhóm dưới -->
+          <li class="menu-title mt-2">Hệ thống</li>
+          <li><a href="moderation-logs.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Kiểm duyệt AI</a></li>
+          <li><a href="users.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></svg>Người dùng</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== MODAL THÊM / SỬA ===== -->
+  <dialog id="edit-modal" class="modal">
+    <form method="dialog" class="modal-box" id="edit-form" novalidate>
+      <h3 class="text-lg font-bold" id="edit-title">Thêm danh mục</h3>
+      <fieldset class="fieldset p-0 mt-4">
+        <label for="c-name" class="fieldset-legend pb-1">Tên danh mục</label>
+        <input id="c-name" type="text" class="input input-sm w-full" maxlength="40" required />
+        <p class="text-xs text-error hidden" data-error-for="c-name"></p>
+      </fieldset>
+      <fieldset class="fieldset p-0 mt-2">
+        <label for="c-slug" class="fieldset-legend pb-1">Đường dẫn (slug)</label>
+        <label class="input input-sm w-full font-mono"><span class="text-base-content/50">ternalexpress.vn/</span><input id="c-slug" type="text" required /></label>
+        <p class="text-xs text-error hidden" data-error-for="c-slug"></p>
+        <p class="text-xs text-warning hidden" id="slug-warn">Đổi slug của danh mục đã có bài sẽ đổi URL của mọi bài trong đó. Backend cần tạo redirect 301 từ URL cũ.</p>
+      </fieldset>
+      <fieldset class="fieldset p-0 mt-2">
+        <label for="c-desc" class="fieldset-legend pb-1">Mô tả (hiện dưới tên danh mục và làm meta description)</label>
+        <textarea id="c-desc" class="textarea textarea-sm w-full" rows="2" maxlength="160"></textarea>
+      </fieldset>
+      <label class="flex items-center gap-2 text-sm mt-3 cursor-pointer">
+        <input type="checkbox" id="c-active" class="toggle toggle-sm toggle-primary" checked /> Hiển thị trên menu
+      </label>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+      </div>
+    </form>
+    <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+  </dialog>
+
+  <!-- ===== MODAL XÓA ===== -->
+  <dialog id="delete-modal" class="modal">
+    <form method="dialog" class="modal-box" id="delete-form">
+      <h3 class="text-lg font-bold">Xóa danh mục <span id="d-name"></span>?</h3>
+      <div id="d-move" class="mt-3 flex flex-col gap-2">
+        <p class="text-sm">Danh mục này đang có <b id="d-count"></b> bài viết. Chọn danh mục để chuyển các bài sang trước khi xóa:</p>
+        <select id="d-target" class="select select-sm w-full" aria-label="Chuyển bài sang danh mục"></select>
+      </div>
+      <p id="d-empty" class="text-sm mt-3">Danh mục chưa có bài viết nào.</p>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+        <button type="submit" class="btn btn-error">Xóa</button>
+      </div>
+    </form>
+    <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+  </dialog>
+
+  <div class="toast toast-end z-50" id="toast" aria-live="polite"></div>
+
+  <script>
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+      $('toast').append(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+
+    // Giả lập GET /api/v1/admin/categories (sắp theo field order)
+    let cats = [
+      ['Thời sự', 'thoi-su', 'Giao thông, đô thị, chính sách và đời sống trong nước.', 842],
+      ['Thế giới', 'the-gioi', 'Tin tức quốc tế.', 610],
+      ['Kinh doanh', 'kinh-doanh', 'Thị trường, doanh nghiệp, tài chính cá nhân.', 733],
+      ['Khoa học', 'khoa-hoc', 'Nghiên cứu, phát minh, khám phá.', 205],
+      ['Số hóa', 'so-hoa', 'Công nghệ, thiết bị, internet.', 388],
+      ['Thể thao', 'the-thao', 'Bóng đá, thể thao trong nước và quốc tế.', 671],
+      ['Giải trí', 'giai-tri', 'Phim ảnh, âm nhạc, nghệ sĩ.', 290],
+      ['Sức khỏe', 'suc-khoe', 'Dinh dưỡng, bệnh học, lối sống.', 314],
+      ['Giáo dục', 'giao-duc', 'Tuyển sinh, chính sách giáo dục, du học.', 402],
+      ['Du lịch', 'du-lich', 'Điểm đến, kinh nghiệm, ẩm thực.', 177],
+      ['Ẩm thực', 'am-thuc', 'Món ngon, công thức.', 0, false],
+    ].map(([name, slug, desc, count, active = true], i) => ({ id: 'cat' + i, name, slug, desc, count, active }));
+
+    const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+    function render() {
+      $('rows').innerHTML = cats.map((c, i) => `
+        <tr class="${c.active ? '' : 'opacity-60'}">
+          <td>
+            <div class="flex items-center gap-1">
+              <span class="w-6 text-center tabular-nums text-base-content/60">${i + 1}</span>
+              <div class="join join-vertical">
+                <button class="join-item btn btn-xs btn-ghost px-1 h-4 min-h-4" data-move="-1" data-id="${c.id}" ${i === 0 ? 'disabled' : ''} aria-label="Đưa ${esc(c.name)} lên">▲</button>
+                <button class="join-item btn btn-xs btn-ghost px-1 h-4 min-h-4" data-move="1" data-id="${c.id}" ${i === cats.length - 1 ? 'disabled' : ''} aria-label="Đưa ${esc(c.name)} xuống">▼</button>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="font-medium">${esc(c.name)}</div>
+            <div class="hidden sm:block text-xs text-base-content/60 line-clamp-1">${esc(c.desc) || '<i>Chưa có mô tả</i>'}</div>
+            <div class="md:hidden text-xs font-mono text-base-content/50">/${esc(c.slug)}</div>
+          </td>
+          <td class="hidden md:table-cell font-mono text-sm">/${esc(c.slug)}</td>
+          <td class="text-right tabular-nums">${c.count ? `<a class="link link-hover" href="articles.html?category=${c.id}">${c.count.toLocaleString('vi-VN')}</a>` : '0'}</td>
+          <td><input type="checkbox" class="toggle toggle-sm toggle-primary" data-toggle="${c.id}" ${c.active ? 'checked' : ''} aria-label="Hiển thị ${esc(c.name)} trên menu" /></td>
+          <td>
+            <div class="flex gap-1">
+              <button class="btn btn-ghost btn-xs" data-edit="${c.id}">Sửa</button>
+              <button class="btn btn-ghost btn-xs text-error" data-delete="${c.id}">Xóa</button>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ---- Thêm / sửa ----
+    let editing = null, slugTouched = false;
+    const setErr = (id, msg) => {
+      const p = document.querySelector(`[data-error-for="${id}"]`);
+      p.textContent = msg; p.classList.toggle('hidden', !msg);
+      (id === 'c-slug' ? $(id).closest('label') : $(id)).classList.toggle('input-error', !!msg);
+    };
+    function openEdit(cat) {
+      editing = cat;
+      slugTouched = !!cat;
+      $('edit-title').textContent = cat ? `Sửa danh mục ${cat.name}` : 'Thêm danh mục';
+      $('c-name').value = cat?.name ?? '';
+      $('c-slug').value = cat?.slug ?? '';
+      $('c-desc').value = cat?.desc ?? '';
+      $('c-active').checked = cat?.active ?? true;
+      $('slug-warn').classList.add('hidden');
+      setErr('c-name', ''); setErr('c-slug', '');
+      $('edit-modal').showModal();
+      $('c-name').focus();
+    }
+    $('add-btn').addEventListener('click', () => openEdit(null));
+    $('c-name').addEventListener('input', (e) => { if (!slugTouched) $('c-slug').value = slugify(e.target.value); });
+    $('c-slug').addEventListener('input', () => {
+      slugTouched = true;
+      $('slug-warn').classList.toggle('hidden', !(editing?.count && $('c-slug').value !== editing.slug));
+    });
+    $('c-slug').addEventListener('blur', (e) => { e.target.value = slugify(e.target.value); });
+
+    $('edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('c-name').value.trim(), slug = slugify($('c-slug').value);
+      const others = cats.filter((c) => c !== editing);
+      let ok = true;
+      if (!name) { setErr('c-name', 'Vui lòng nhập tên danh mục.'); ok = false; }
+      else if (others.some((c) => c.name.toLowerCase() === name.toLowerCase())) { setErr('c-name', 'Tên danh mục đã tồn tại.'); ok = false; }
+      else setErr('c-name', '');
+      if (!slug) { setErr('c-slug', 'Vui lòng nhập đường dẫn.'); ok = false; }
+      else if (others.some((c) => c.slug === slug)) { setErr('c-slug', 'Đường dẫn đã được dùng.'); ok = false; }
+      else setErr('c-slug', '');
+      if (!ok) return;
+
+      const data = { name, slug, desc: $('c-desc').value.trim(), active: $('c-active').checked };
+      if (editing) Object.assign(editing, data);
+      else cats.push({ id: 'cat' + Date.now(), count: 0, ...data });
+      $('edit-modal').close();
+      toast(editing ? `Đã cập nhật ${name}` : `Đã thêm ${name}`);
+      render();
+    });
+
+    // ---- Xóa (chuyển bài sang danh mục khác trước) ----
+    let deleting = null;
+    function openDelete(cat) {
+      deleting = cat;
+      $('d-name').textContent = cat.name;
+      $('d-count').textContent = cat.count.toLocaleString('vi-VN');
+      $('d-move').classList.toggle('hidden', !cat.count);
+      $('d-empty').classList.toggle('hidden', !!cat.count);
+      $('d-target').innerHTML = '';
+      cats.filter((c) => c !== cat).forEach((c) => $('d-target').add(new Option(c.name, c.id)));
+      $('delete-modal').showModal();
+    }
+    $('delete-form').addEventListener('submit', () => {
+      if (deleting.count) {
+        const target = cats.find((c) => c.id === $('d-target').value);
+        target.count += deleting.count;
+        toast(`Đã chuyển ${deleting.count} bài sang ${target.name} và xóa ${deleting.name}`);
+      } else toast(`Đã xóa ${deleting.name}`);
+      cats = cats.filter((c) => c !== deleting);
+      render();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close]')) return e.target.closest('dialog').close();
+      const mv = e.target.closest('[data-move]');
+      if (mv) {
+        const i = cats.findIndex((c) => c.id === mv.dataset.id), j = i + +mv.dataset.move;
+        [cats[i], cats[j]] = [cats[j], cats[i]];
+        render();
+        document.querySelector(`[data-move="${mv.dataset.move}"][data-id="${mv.dataset.id}"]`)?.focus(); // giữ focus khi dùng bàn phím
+        return;
+      }
+      const ed = e.target.closest('[data-edit]');
+      if (ed) return openEdit(cats.find((c) => c.id === ed.dataset.edit));
+      const del = e.target.closest('[data-delete]');
+      if (del) return openDelete(cats.find((c) => c.id === del.dataset.delete));
+    });
+    document.addEventListener('change', (e) => {
+      const t = e.target.closest('[data-toggle]');
+      if (!t) return;
+      const c = cats.find((x) => x.id === t.dataset.toggle);
+      c.active = t.checked;
+      toast(`${c.name}: ${c.active ? 'hiện' : 'ẩn'} trên menu`);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

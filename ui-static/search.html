@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Tìm kiếm - TernalExpress</title>
+  <meta name="description" content="TernalExpress: tin tức thời sự, thế giới, kinh doanh, khoa học, thể thao cập nhật liên tục." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    mark { background: color-mix(in oklab, var(--color-warning) 35%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* CSS thuần: daisyUI CDN không đăng ký màu với Tailwind nên @apply text-primary không chạy */
+    .headline { font-family: var(--font-serif); font-weight: 700; line-height: 1.375; color: var(--color-base-content); transition: color .15s; }
+    .headline:hover { color: var(--color-primary); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-base-100 font-sans text-base-content">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 btn btn-sm btn-primary z-50">Bỏ qua tới nội dung</a>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="hidden md:block border-b border-base-200 text-xs text-base-content/70">
+    <div class="max-w-7xl mx-auto px-4 h-8 flex items-center justify-between">
+      <span id="today">Thứ Hai, 14/12/2026</span>
+      <div class="flex gap-4">
+        <a href="#latest" class="link link-hover">Mới nhất</a>
+        <a href="search.html" class="link link-hover">Tìm kiếm nâng cao</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="max-w-7xl mx-auto px-4">
+    <div class="navbar px-0 min-h-16 gap-2">
+      <div class="navbar-start gap-1">
+        <!-- Menu danh mục cho mobile -->
+        <div class="dropdown lg:hidden">
+          <button tabindex="0" class="btn btn-ghost btn-square" aria-label="Mở menu danh mục">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-56 p-2 shadow-lg border border-base-200">
+            <li><a href="category.html">Thời sự</a></li>
+            <li><a href="category.html">Thế giới</a></li>
+            <li><a href="category.html">Kinh doanh</a></li>
+            <li><a href="category.html">Khoa học</a></li>
+            <li><a href="category.html">Số hóa</a></li>
+            <li><a href="category.html">Thể thao</a></li>
+            <li><a href="category.html">Giải trí</a></li>
+            <li><a href="category.html">Sức khỏe</a></li>
+            <li><a href="category.html">Giáo dục</a></li>
+            <li><a href="category.html">Du lịch</a></li>
+          </ul>
+        </div>
+        <a href="index.html" class="flex items-baseline gap-0.5 font-serif text-2xl md:text-3xl font-bold tracking-tight" aria-label="TernalExpress - Trang chủ">
+          <span class="text-primary">Ternal</span><span>Express</span>
+        </a>
+      </div>
+
+      <div class="navbar-end gap-2 flex-1">
+        <form action="search.html" method="get" role="search" class="hidden sm:block w-full max-w-xs">
+          <label class="input input-sm w-full">
+            <svg class="size-4 opacity-60" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="Tìm kiếm tin tức..." aria-label="Tìm kiếm tin tức" />
+          </label>
+        </form>
+        <a href="search.html" class="btn btn-ghost btn-square btn-sm sm:hidden" aria-label="Tìm kiếm">
+          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        </a>
+        <a href="login.html" class="btn btn-primary btn-sm">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY NAV ===== -->
+  <nav class="sticky top-0 z-20 bg-base-100/95 backdrop-blur border-y border-base-200" aria-label="Danh mục">
+    <div class="max-w-7xl mx-auto px-4">
+      <ul class="flex gap-6 overflow-x-auto no-scrollbar whitespace-nowrap text-sm font-medium h-11 items-center">
+        <li><a href="index.html" class="hover:text-primary" title="Trang chủ">
+          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+        </a></li>
+        <li><a href="category.html" class="hover:text-primary">Thời sự</a></li>
+        <li><a href="category.html" class="hover:text-primary">Thế giới</a></li>
+        <li><a href="category.html" class="hover:text-primary">Kinh doanh</a></li>
+        <li><a href="category.html" class="hover:text-primary">Khoa học</a></li>
+        <li><a href="category.html" class="hover:text-primary">Số hóa</a></li>
+        <li><a href="category.html" class="hover:text-primary">Thể thao</a></li>
+        <li><a href="category.html" class="hover:text-primary">Giải trí</a></li>
+        <li><a href="category.html" class="hover:text-primary">Sức khỏe</a></li>
+        <li><a href="category.html" class="hover:text-primary">Giáo dục</a></li>
+        <li><a href="category.html" class="hover:text-primary">Du lịch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="max-w-7xl mx-auto px-4 py-6">
+    <h1 class="sr-only">Tìm kiếm tin tức</h1>
+
+    <!-- Ô tìm kiếm lớn + gợi ý -->
+    <form id="search-form" action="search.html" method="get" role="search" class="relative max-w-3xl">
+      <div class="join w-full">
+        <label class="input join-item w-full input-lg">
+          <svg class="size-5 opacity-60" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" name="q" placeholder="Nhập từ khóa, có dấu hoặc không dấu..." autocomplete="off"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" aria-label="Từ khóa tìm kiếm" />
+        </label>
+        <button class="btn btn-primary btn-lg join-item">Tìm</button>
+      </div>
+      <ul id="suggest" role="listbox" class="hidden absolute z-30 left-0 right-0 mt-1 menu bg-base-100 rounded-box shadow-lg border border-base-200 p-1"></ul>
+    </form>
+
+    <!-- Bộ lọc -->
+    <div class="flex flex-wrap items-center gap-2 mt-4">
+      <select id="f-cat" name="category" class="select select-sm w-auto" aria-label="Lọc theo chuyên mục">
+        <option value="">Mọi chuyên mục</option>
+      </select>
+      <select id="f-time" name="time" class="select select-sm w-auto" aria-label="Lọc theo thời gian">
+        <option value="">Mọi thời gian</option>
+        <option value="1">24 giờ qua</option>
+        <option value="7">7 ngày qua</option>
+        <option value="30">30 ngày qua</option>
+        <option value="365">1 năm qua</option>
+      </select>
+      <div role="tablist" class="tabs tabs-box tabs-sm ml-auto">
+        <button role="tab" class="tab tab-active" data-sort="relevance" aria-selected="true">Liên quan nhất</button>
+        <button role="tab" class="tab" data-sort="newest" aria-selected="false">Mới nhất</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+      <section class="lg:col-span-8 min-w-0" aria-live="polite">
+        <p id="result-meta" class="text-sm text-base-content/60"></p>
+        <p id="did-you-mean" class="text-sm mt-1 hidden"></p>
+        <div id="results" class="divide-y divide-base-200"></div>
+
+        <div id="no-result" class="hidden flex-col items-center gap-2 py-16 text-center">
+          <svg class="size-12 text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5M8.5 11h5"/></svg>
+          <p class="font-medium">Không tìm thấy kết quả phù hợp</p>
+          <p class="text-sm text-base-content/60 max-w-sm">Thử từ khóa ngắn hơn, kiểm tra chính tả, hoặc bỏ bớt bộ lọc chuyên mục và thời gian.</p>
+        </div>
+
+        <div id="start" class="hidden flex-col gap-3 py-8">
+          <p class="font-medium">Tìm kiếm phổ biến</p>
+          <div class="flex flex-wrap gap-2" id="popular"></div>
+        </div>
+      </section>
+
+      <!-- Số lượng theo chuyên mục (ES aggregation) -->
+      <aside class="lg:col-span-4">
+        <section class="card border border-base-200 lg:sticky lg:top-16" aria-labelledby="facet-title" id="facet-card">
+          <div class="card-body p-5">
+            <h2 id="facet-title" class="card-title text-lg border-l-4 border-primary pl-3">Theo chuyên mục</h2>
+            <ul id="facets" class="menu w-full p-0"></ul>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-base-200 mt-12">
+    <div class="footer sm:footer-horizontal max-w-7xl mx-auto px-4 py-10 text-sm">
+      <aside>
+        <a href="index.html" class="font-serif text-2xl font-bold"><span class="text-primary">Ternal</span>Express</a>
+        <p class="text-base-content/70 max-w-xs">Dự án học tập: trang tin tức xây dựng với Spring Boot, Next.js, MongoDB, Elasticsearch và Redis.</p>
+      </aside>
+      <nav>
+        <h6 class="footer-title">Danh mục</h6>
+        <a href="category.html" class="link link-hover">Thời sự</a>
+        <a href="category.html" class="link link-hover">Thế giới</a>
+        <a href="category.html" class="link link-hover">Kinh doanh</a>
+        <a href="category.html" class="link link-hover">Thể thao</a>
+      </nav>
+      <nav>
+        <h6 class="footer-title">Tài khoản</h6>
+        <a href="login.html" class="link link-hover">Đăng nhập</a>
+        <a href="register.html" class="link link-hover">Đăng ký</a>
+        <a href="account/profile.html" class="link link-hover">Trang cá nhân</a>
+      </nav>
+    </div>
+    <div class="border-t border-base-300 text-center text-xs text-base-content/60 py-4">© 2026 TernalExpress. Nội dung chỉ mang tính minh họa.</div>
+  </footer>
+
+  <script>
+    // Ngày hiện tại ở top bar
+    document.getElementById('today').textContent =
+      new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  </script>
+
+  <script>
+    // Giả lập GET /api/v1/search?q=&category=&time=&sort=&page=
+    // Mô phỏng hành vi Elasticsearch: so khớp không dấu (icu_folding), ưu tiên tiêu đề (title^3),
+    // highlight từ khóa, aggregation đếm theo chuyên mục.
+    const DAY = 86400e3, now = Date.now();
+    const DOCS = [
+      ['Tuyến vành đai mới thông xe sớm hai tháng, giảm ùn tắc cửa ngõ phía Đông', 'Sau 18 tháng thi công, tuyến đường dài 12 km chính thức đưa vào khai thác, giảm 30% lưu lượng xe qua các nút giao.', 'Thời sự', 0.1, 'te-hero'],
+      ['Thành phố thí điểm đèn tín hiệu thông minh tại 50 nút giao', 'Hệ thống dùng camera và AI điều chỉnh chu kỳ đèn theo lưu lượng thực tế, giảm thời gian chờ ở nút giao.', 'Thời sự', 0.2, 'te-r2'],
+      ['Giá vàng trong nước lập đỉnh mới, chênh lệch với thế giới thu hẹp', 'Giá vàng miếng tăng thêm 1,2 triệu đồng mỗi lượng trong phiên sáng nay.', 'Kinh doanh', 0.3, 'te-s1'],
+      ['Xe tải bị hạn chế giờ chạy ở năm tuyến đường nội đô', 'Xe tải trên 2,5 tấn chỉ được lưu thông trên năm tuyến đường nội đô sau 21h để giảm ùn tắc giờ cao điểm.', 'Thời sự', 0.5, 'te-r3'],
+      ['Ngân hàng đồng loạt giảm lãi suất cho vay mua nhà cuối năm', 'Nhiều ngân hàng công bố gói vay ưu đãi lãi suất cố định 12 tháng đầu cho người mua nhà lần đầu.', 'Kinh doanh', 1.2, 'te-l1'],
+      ['Ứng dụng bản đồ cập nhật cảnh báo ùn tắc theo thời gian thực', 'Tính năng mới tổng hợp dữ liệu từ camera giao thông và người dùng để gợi ý tuyến đường tránh ùn tắc.', 'Số hóa', 3, 'te-l2'],
+      ['Đội tuyển quốc gia công bố danh sách 26 cầu thủ dự giải khu vực', 'Ban huấn luyện gọi bổ sung ba gương mặt trẻ, chuẩn bị cho đợt tập trung cuối tháng.', 'Thể thao', 4, 'te-s2'],
+      ['Hội nghị khí hậu thống nhất lộ trình giảm khí thải giao thông đến 2035', 'Các nước cam kết chuyển đổi phương tiện giao thông công cộng sang năng lượng sạch.', 'Thế giới', 9, 'te-l3'],
+      ['Bộ đề xuất bỏ thi giữa kỳ, tăng đánh giá thường xuyên ở bậc THCS', 'Dự thảo mới cho phép giáo viên linh hoạt hình thức kiểm tra, giảm áp lực điểm số.', 'Giáo dục', 20, 'te-l4'],
+      ['Khởi công cầu vượt sông thứ ba nối hai bờ thành phố', 'Cây cầu dài 1,6 km với sáu làn xe, giảm tải giao thông cho hai cầu hiện hữu.', 'Thời sự', 45, 'te-r1'],
+      ['Làng chài ven biển hút khách nhờ tour ngắm bình minh trên thuyền thúng', 'Người dân địa phương tự tổ chức dịch vụ, giữ được nét sinh hoạt truyền thống.', 'Du lịch', 200, 'te-l6'],
+    ].map(([title, sapo, category, daysAgo, img], i) => ({ id: 4812300 + i, title, sapo, category, img, at: now - daysAgo * DAY }));
+    const POPULAR = ['giá vàng', 'vành đai', 'lãi suất', 'ùn tắc', 'đội tuyển'];
+
+    const $ = (id) => document.getElementById(id);
+    const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const terms = (q) => fold(q).split(/\s+/).filter((t) => t.length > 1);
+    // ES so khớp theo token (nguyên từ), không theo chuỗi con: "un" khớp "ùn" nhưng không khớp "Ứng".
+    // prefix=true cho gợi ý khi gõ (search_as_you_type khớp đầu từ).
+    const wordRe = (t, prefix = false) => new RegExp(`(?<![a-z0-9])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${prefix ? '' : '(?![a-z0-9])'}`, 'g');
+
+    // Highlight trên chuỗi gốc (có dấu) dựa theo vị trí khớp trong chuỗi đã bỏ dấu.
+    // NFD + bỏ dấu giữ nguyên số ký tự với tiếng Việt dựng sẵn (NFC), nên vị trí tương ứng 1-1.
+    function highlight(text, ts, prefix = false) {
+      const f = fold(text);
+      const marks = new Array(text.length).fill(false);
+      for (const t of ts) for (const m of f.matchAll(wordRe(t, prefix))) marks.fill(true, m.index, m.index + t.length);
+      let out = '', open = false;
+      for (let i = 0; i < text.length; i++) {
+        if (marks[i] !== open) { out += marks[i] ? '<mark>' : '</mark>'; open = marks[i]; }
+        out += esc(text[i]);
+      }
+      return out + (open ? '</mark>' : '');
+    }
+
+    function score(doc, ts) {
+      const t = fold(doc.title), s = fold(doc.sapo);
+      let sc = 0;
+      for (const term of ts) {
+        const re = wordRe(term);
+        if (re.test(t)) sc += 3; else if (wordRe(term).test(s)) sc += 1; else return 0; // mọi từ đều phải khớp
+      }
+      return sc + Math.max(0, 1 - (now - doc.at) / (30 * DAY)); // cộng điểm bài mới (giống function_score gauss)
+    }
+
+    const ago = (t) => {
+      const h = Math.round((now - t) / 3600e3);
+      if (h < 1) return 'Vừa xong';
+      if (h < 24) return `${h} giờ trước`;
+      return new Date(t).toLocaleDateString('vi-VN');
+    };
+
+    const params = new URLSearchParams(location.search);
+    const state = { q: params.get('q') || '', category: params.get('category') || '', time: params.get('time') || '', sort: params.get('sort') || 'relevance' };
+
+    function syncUrl() {
+      const p = new URLSearchParams();
+      for (const [k, v] of Object.entries(state)) if (v && !(k === 'sort' && v === 'relevance')) p.set(k, v);
+      history.replaceState(null, '', `search.html${p.size ? '?' + p : ''}`);
+    }
+
+    function search() {
+      syncUrl();
+      document.title = state.q ? `${state.q} - Tìm kiếm - TernalExpress` : 'Tìm kiếm - TernalExpress';
+      const ts = terms(state.q);
+      const started = ts.length > 0;
+      $('start').classList.toggle('hidden', started); $('start').classList.toggle('flex', !started);
+      $('facet-card').classList.toggle('hidden', !started);
+      $('did-you-mean').classList.add('hidden');
+      if (!started) { $('results').innerHTML = ''; $('result-meta').textContent = ''; $('no-result').classList.add('hidden'); return; }
+
+      const t0 = performance.now();
+      const matched = DOCS.map((d) => ({ d, sc: score(d, ts) }))
+        .filter((x) => x.sc > 0)
+        .filter((x) => !state.time || now - x.d.at <= state.time * DAY);
+      // Aggregation đếm trước khi lọc chuyên mục, để người dùng thấy còn bao nhiêu kết quả ở chuyên mục khác
+      const facets = {};
+      matched.forEach((x) => (facets[x.d.category] = (facets[x.d.category] || 0) + 1));
+      const hits = matched.filter((x) => !state.category || x.d.category === state.category)
+        .sort((a, b) => state.sort === 'newest' ? b.d.at - a.d.at : b.sc - a.sc);
+
+      $('result-meta').textContent = `Khoảng ${hits.length} kết quả cho “${state.q}” (${((performance.now() - t0) / 1000 + 0.012).toFixed(2)} giây)`;
+
+      // "Có phải bạn muốn tìm" khi gõ không dấu: gợi ý bản có dấu lấy từ tiêu đề khớp đầu tiên
+      if (hits.length && state.q === fold(state.q)) {
+        const title = hits[0].d.title;
+        const f = fold(title), i = f.indexOf(fold(state.q));
+        if (i !== -1) {
+          const withMarks = title.slice(i, i + state.q.length);
+          if (withMarks !== state.q) {
+            $('did-you-mean').innerHTML = `Có phải bạn muốn tìm: <a class="link link-primary font-semibold italic" href="search.html?q=${encodeURIComponent(withMarks.toLowerCase())}">${esc(withMarks.toLowerCase())}</a>`;
+            $('did-you-mean').classList.remove('hidden');
+          }
+        }
+      }
+
+      $('results').innerHTML = hits.map(({ d }) => `
+        <article class="flex gap-4 py-4">
+          <a href="article.html" class="shrink-0 w-28 sm:w-44 overflow-hidden rounded-box"><img src="https://picsum.photos/seed/${d.img}/352/198" alt="" class="w-full aspect-video object-cover" loading="lazy" /></a>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 class="text-base sm:text-lg"><a href="article.html" class="headline">${highlight(d.title, ts)}</a></h2>
+            <p class="hidden sm:block text-sm text-base-content/80 line-clamp-2">${highlight(d.sapo, ts)}</p>
+            <div class="text-xs text-base-content/60 mt-auto"><a href="category.html" class="link link-hover text-primary">${esc(d.category)}</a> · ${ago(d.at)}</div>
+          </div>
+        </article>`).join('');
+      $('no-result').classList.toggle('hidden', hits.length > 0);
+      $('no-result').classList.toggle('flex', hits.length === 0);
+
+      const total = matched.length;
+      $('facets').innerHTML = [['', 'Tất cả', total], ...Object.entries(facets).sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, c, n])]
+        .map(([val, label, n]) => `<li><button type="button" data-cat="${esc(val)}" class="justify-between ${state.category === val ? 'menu-active' : ''}">${esc(label)}<span class="badge badge-sm">${n}</span></button></li>`).join('');
+    }
+
+    // ---- Gợi ý khi gõ (giống search_as_you_type) ----
+    let activeIdx = -1, timer;
+    function suggest() {
+      const ts = terms($('q').value);
+      const items = ts.length ? DOCS.filter((d) => ts.every((t) => wordRe(t, true).test(fold(d.title)))).slice(0, 5) : [];
+      activeIdx = -1;
+      $('suggest').innerHTML = items.map((d, i) => `<li role="option" id="sg-${i}"><a href="article.html" class="block truncate">${highlight(d.title, ts, true)}</a></li>`).join('');
+      const open = items.length > 0 && document.activeElement === $('q');
+      $('suggest').classList.toggle('hidden', !open);
+      $('q').setAttribute('aria-expanded', open);
+    }
+    $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(suggest, 150); }); // debounce: không gọi API mỗi phím gõ
+    $('q').addEventListener('keydown', (e) => {
+      const opts = [...$('suggest').querySelectorAll('li')];
+      if (!opts.length || $('suggest').classList.contains('hidden')) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+        opts.forEach((o, i) => o.querySelector('a').classList.toggle('menu-active', i === activeIdx));
+        $('q').setAttribute('aria-activedescendant', `sg-${activeIdx}`);
+      } else if (e.key === 'Enter' && activeIdx >= 0) {
+        e.preventDefault(); opts[activeIdx].querySelector('a').click();
+      } else if (e.key === 'Escape') {
+        $('suggest').classList.add('hidden');
+      }
+    });
+    $('q').addEventListener('blur', () => setTimeout(() => $('suggest').classList.add('hidden'), 150));
+
+    $('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.q = $('q').value.trim();
+      state.category = '';
+      $('f-cat').value = '';
+      $('suggest').classList.add('hidden');
+      search();
+    });
+    $('f-cat').addEventListener('change', (e) => { state.category = e.target.value; search(); });
+    $('f-time').addEventListener('change', (e) => { state.time = e.target.value; search(); });
+    $('facets').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]');
+      if (b) { state.category = b.dataset.cat; $('f-cat').value = state.category; search(); }
+    });
+    document.querySelectorAll('[data-sort]').forEach((t) => t.addEventListener('click', () => {
+      state.sort = t.dataset.sort;
+      document.querySelectorAll('[data-sort]').forEach((x) => { x.classList.toggle('tab-active', x === t); x.setAttribute('aria-selected', x === t); });
+      search();
+    }));
+
+    // Khởi tạo
+    for (const c of [...new Set(DOCS.map((d) => d.category))]) $('f-cat').add(new Option(c, c));
+    $('popular').innerHTML = POPULAR.map((p) => `<a href="search.html?q=${encodeURIComponent(p)}" class="badge badge-lg badge-outline hover:badge-primary">${esc(p)}</a>`).join('');
+    $('q').value = state.q;
+    document.querySelector('header input[name=q]').value = state.q;
+    $('f-cat').value = state.category;
+    $('f-time').value = state.time;
+    document.querySelector(`[data-sort="${state.sort}"]`)?.click();
+    search();
+  </script>
+</body>
+</html>

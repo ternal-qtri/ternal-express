@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bạn không có quyền truy cập - TernalExpress</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-base-200 font-sans text-base-content min-h-screen flex flex-col">
+
+  <header class="bg-base-100 border-b border-base-200">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-baseline gap-0.5 font-serif text-2xl md:text-3xl font-bold tracking-tight" aria-label="TernalExpress - Trang chủ">
+        <span class="text-primary">Ternal</span><span>Express</span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-lg text-center flex flex-col items-center gap-4">
+      <p class="font-serif font-bold text-7xl sm:text-8xl text-primary/40 leading-none" aria-hidden="true">403</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold">Bạn không có quyền truy cập</h1>
+      <p class="text-base-content/70">Trang này chỉ dành cho biên tập viên hoặc quản trị viên. Nếu bạn nghĩ đây là nhầm lẫn, hãy liên hệ quản trị viên.</p>
+      <div class="flex flex-wrap justify-center gap-2 mt-2">
+        <a href="index.html" class="btn btn-primary">Về trang chủ</a>
+        <a href="login.html" class="btn btn-ghost">Đăng nhập bằng tài khoản khác</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-base-content/60 py-4">© 2026 TernalExpress. Nội dung chỉ mang tính minh họa.</footer>
+
+  <script>
+    // JS chỉ mô phỏng UI; logic thật nằm ở Next.js + backend.  </script>
+</body>
+</html>

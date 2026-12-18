@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Người dùng - TernalExpress Admin</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* Menu thao tác tự lật lên trên khi sát đáy màn hình */
+    [popover].dropdown { position-try-fallbacks: flip-block; }
+  </style>
+</head>
+<body class="font-sans text-base-content">
+  <!-- ===== LAYOUT ADMIN: drawer (sidebar luôn mở từ lg) ===== -->
+  <div class="drawer lg:drawer-open">
+    <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+    <div class="drawer-content flex flex-col min-h-screen bg-base-200">
+      <!-- Topbar -->
+      <header class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-20 px-4 gap-2">
+        <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Mở menu quản trị">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
+        <div class="breadcrumbs text-sm flex-1 min-w-0">
+          <ul>
+            <li><a href="dashboard.html">Quản trị</a></li>
+            <li>Người dùng</li>
+          </ul>
+        </div>
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm hidden sm:inline-flex">Xem trang ↗</a>
+        <div class="dropdown dropdown-end">
+          <button tabindex="0" class="btn btn-ghost btn-sm gap-2 px-1 sm:px-2" aria-label="Tài khoản">
+            <div class="avatar"><div class="w-7 rounded-full"><img src="https://picsum.photos/seed/te-admin/64/64" alt="" /></div></div>
+            <span class="hidden sm:inline">Thanh Tâm</span>
+            <span class="badge badge-sm badge-soft badge-error hidden sm:inline-flex">Admin</span>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-48 p-2 shadow-lg border border-base-200">
+            <li><a href="../account/profile.html">Trang cá nhân</a></li>
+            <li><a href="../login.html">Đăng xuất</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-6 flex flex-col gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">Người dùng</h1>
+          <p class="text-sm text-base-content/60">Phân quyền, khóa tài khoản và thu hồi phiên đăng nhập. Chỉ ADMIN truy cập được trang này.</p>
+        </div>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="flex flex-wrap gap-2 p-4 border-b border-base-300">
+            <label class="input input-sm w-full sm:w-72">
+              <svg class="size-4 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="q" placeholder="Tên, username hoặc email..." aria-label="Tìm người dùng" />
+            </label>
+            <select id="f-role" class="select select-sm w-full sm:w-40" aria-label="Lọc theo vai trò">
+              <option value="">Mọi vai trò</option>
+              <option value="READER">Độc giả</option>
+              <option value="EDITOR">Biên tập viên</option>
+              <option value="ADMIN">Quản trị viên</option>
+            </select>
+            <select id="f-status" class="select select-sm w-full sm:w-40" aria-label="Lọc theo trạng thái">
+              <option value="">Mọi trạng thái</option>
+              <option value="ACTIVE">Hoạt động</option>
+              <option value="BANNED">Bị khóa</option>
+              <option value="UNVERIFIED">Chưa xác minh email</option>
+            </select>
+            <select id="f-provider" class="select select-sm w-full sm:w-40" aria-label="Lọc theo cách đăng nhập">
+              <option value="">Mọi cách đăng nhập</option>
+              <option value="LOCAL">Mật khẩu</option>
+              <option value="GOOGLE">Google</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="table table-sm md:table-md">
+              <thead>
+                <tr>
+                  <th>Người dùng</th>
+                  <th class="hidden xl:table-cell">Email</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái</th>
+                  <th class="hidden xl:table-cell text-right">Bình luận</th>
+                  <th class="hidden md:table-cell">Hoạt động</th>
+                  <th class="w-10"><span class="sr-only">Thao tác</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="empty" class="hidden py-16 text-center text-base-content/60">Không tìm thấy người dùng nào.</div>
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 border-t border-base-300 text-sm">
+            <span class="text-base-content/60">Hiển thị <b id="shown">0</b> / <b>12.480</b> người dùng</span>
+            <div class="join">
+              <button class="join-item btn btn-sm" disabled aria-label="Trang trước">«</button>
+              <button class="join-item btn btn-sm btn-active" aria-current="page">1</button>
+              <button class="join-item btn btn-sm">2</button>
+              <button class="join-item btn btn-sm btn-disabled">…</button>
+              <button class="join-item btn btn-sm">624</button>
+              <button class="join-item btn btn-sm" aria-label="Trang sau">»</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="drawer-side z-30">
+      <label for="admin-drawer" aria-label="Đóng menu" class="drawer-overlay"></label>
+      <aside class="bg-base-100 border-r border-base-300 min-h-full w-64 flex flex-col">
+        <a href="dashboard.html" class="h-16 flex items-center px-6 font-serif text-xl font-bold border-b border-base-300">
+          <span class="text-primary">Ternal</span>Express
+          <span class="badge badge-xs badge-neutral ml-2 font-sans">Admin</span>
+        </a>
+        <ul class="menu w-full p-3 gap-1">
+          <li><a href="dashboard.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v4h-6zM14 13h6v6h-6zM4 15h6v4H4z"/></svg>Tổng quan</a></li>
+
+          <li class="menu-title mt-2">Nội dung</li>
+          <li><a href="articles.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2zM7 9h5M7 13h10M7 17h6"/></svg>Bài viết</a></li>
+          <li><a href="categories.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Danh mục</a></li>
+
+          <li class="menu-title mt-2">Cộng đồng</li>
+          <li><a href="comments.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>Bình luận</a></li>
+          <li><a href="reports.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Báo cáo vi phạm<span class="badge badge-sm badge-error">7</span></a></li>
+
+          <!-- Chỉ ADMIN thấy nhóm dưới -->
+          <li class="menu-title mt-2">Hệ thống</li>
+          <li><a href="moderation-logs.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Kiểm duyệt AI</a></li>
+          <li><a href="users.html" class="menu-active" aria-current="page">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></svg>Người dùng</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ĐỔI VAI TRÒ ===== -->
+  <dialog id="role-modal" class="modal">
+    <form method="dialog" class="modal-box" id="role-form">
+      <h3 class="text-lg font-bold">Đổi vai trò của <span id="role-name"></span></h3>
+      <fieldset class="flex flex-col gap-2 mt-4">
+        <legend class="sr-only">Vai trò</legend>
+        <label class="flex gap-3 p-3 rounded-box border border-base-300 cursor-pointer has-checked:border-primary has-checked:bg-primary/10">
+          <input type="radio" name="role" value="READER" class="radio radio-sm radio-primary mt-0.5" />
+          <span><b>Độc giả</b><br /><span class="text-sm text-base-content/70">Đọc, bình luận, thích, báo cáo.</span></span>
+        </label>
+        <label class="flex gap-3 p-3 rounded-box border border-base-300 cursor-pointer has-checked:border-primary has-checked:bg-primary/10">
+          <input type="radio" name="role" value="EDITOR" class="radio radio-sm radio-primary mt-0.5" />
+          <span><b>Biên tập viên</b><br /><span class="text-sm text-base-content/70">Viết, xuất bản bài; xử lý bình luận và báo cáo.</span></span>
+        </label>
+        <label class="flex gap-3 p-3 rounded-box border border-base-300 cursor-pointer has-checked:border-primary has-checked:bg-primary/10">
+          <input type="radio" name="role" value="ADMIN" class="radio radio-sm radio-primary mt-0.5" />
+          <span><b>Quản trị viên</b><br /><span class="text-sm text-base-content/70">Toàn quyền, gồm quản lý người dùng và danh mục.</span></span>
+        </label>
+      </fieldset>
+      <div id="role-warn" role="alert" class="hidden alert alert-warning alert-soft text-sm mt-3">Quản trị viên có toàn quyền với hệ thống, kể cả khóa các quản trị viên khác. Chỉ cấp cho người thật sự cần.</div>
+      <p class="text-xs text-base-content/60 mt-3">Vai trò mới có hiệu lực từ lần làm mới token tiếp theo của người dùng (tối đa 15 phút).</p>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+      </div>
+    </form>
+    <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+  </dialog>
+
+  <!-- ===== MODAL KHÓA ===== -->
+  <dialog id="ban-modal" class="modal">
+    <form method="dialog" class="modal-box" id="ban-form">
+      <h3 class="text-lg font-bold">Khóa tài khoản <span id="ban-name"></span>?</h3>
+      <p class="text-sm text-base-content/70 mt-1">Người dùng bị đăng xuất khỏi mọi thiết bị và không thể đăng nhập cho tới khi hết hạn khóa.</p>
+      <fieldset class="fieldset p-0 mt-4">
+        <label for="ban-duration" class="fieldset-legend pb-1">Thời hạn</label>
+        <select id="ban-duration" class="select select-sm w-full">
+          <option value="7">7 ngày</option>
+          <option value="30">30 ngày</option>
+          <option value="0">Vĩnh viễn</option>
+        </select>
+      </fieldset>
+      <fieldset class="fieldset p-0 mt-2">
+        <label for="ban-reason" class="fieldset-legend pb-1">Lý do</label>
+        <textarea id="ban-reason" class="textarea textarea-sm w-full" rows="2" maxlength="300"></textarea>
+        <p id="ban-error" class="text-xs text-error hidden">Vui lòng nhập lý do.</p>
+      </fieldset>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+        <button type="submit" class="btn btn-error">Khóa tài khoản</button>
+      </div>
+    </form>
+    <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+  </dialog>
+
+  <!-- ===== MODAL XÁC NHẬN CHUNG ===== -->
+  <dialog id="confirm-modal" class="modal">
+    <form method="dialog" class="modal-box">
+      <h3 class="text-lg font-bold" id="confirm-title"></h3>
+      <p class="py-3 text-sm" id="confirm-text"></p>
+      <div class="modal-action">
+        <button value="cancel" class="btn btn-ghost">Hủy</button>
+        <button value="confirm" class="btn btn-primary" id="confirm-btn">Xác nhận</button>
+      </div>
+    </form>
+    <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+  </dialog>
+
+  <div class="toast toast-end z-50" id="toast" aria-live="polite"></div>
+
+  <script>
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+      $('toast').append(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+
+    // Giả lập GET /api/v1/admin/users?q=&role=&status=&provider=&page=
+    const ME = 'u0'; // người đang đăng nhập (Thanh Tâm, ADMIN)
+    const ROLES = {
+      READER: { label: 'Độc giả', cls: 'badge-ghost' },
+      EDITOR: { label: 'Biên tập viên', cls: 'badge-primary badge-soft' },
+      ADMIN:  { label: 'Quản trị viên', cls: 'badge-error badge-soft' },
+    };
+    let users = [
+      { id: 'u0', name: 'Thanh Tâm', username: 'thanhtam', email: 'thanhtam@ternalexpress.vn', verified: true, provider: 'LOCAL', role: 'ADMIN', status: 'ACTIVE', comments: 12, joined: '02/01/2026', lastSeen: 'Đang hoạt động', sessions: 2, avatar: 'te-admin' },
+      { id: 'u10', name: 'Minh An', username: 'minhan', email: 'minhan@ternalexpress.vn', verified: true, provider: 'LOCAL', role: 'EDITOR', status: 'ACTIVE', comments: 3, joined: '05/01/2026', lastSeen: '5 phút trước', sessions: 3, avatar: 'te-author' },
+      { id: 'u11', name: 'Quang Huy', username: 'quanghuy', email: 'quanghuy@ternalexpress.vn', verified: true, provider: 'GOOGLE', role: 'EDITOR', status: 'ACTIVE', comments: 0, joined: '11/03/2026', lastSeen: '2 giờ trước', sessions: 1, avatar: null },
+      { id: 'u1', name: 'Thu Hà', username: 'thuha', email: 'thuha@example.com', verified: true, provider: 'GOOGLE', role: 'READER', status: 'ACTIVE', comments: 148, joined: '20/02/2026', lastSeen: '1 giờ trước', sessions: 2, avatar: 'te-u1' },
+      { id: 'u2', name: 'Quốc Bảo', username: 'quocbao', email: 'quocbao@example.com', verified: true, provider: 'LOCAL', role: 'READER', status: 'ACTIVE', comments: 87, joined: '14/04/2026', lastSeen: '45 phút trước', sessions: 1, avatar: 'te-u2' },
+      { id: 'u9', name: 'shop_gia_re_88', username: 'shop_gia_re_88', email: 'sgr88@example.com', verified: false, provider: 'LOCAL', role: 'READER', status: 'BANNED', bannedUntil: 'Vĩnh viễn', banReason: 'Spam quảng cáo nhiều lần', comments: 23, joined: '10/12/2026', lastSeen: '2 giờ trước', sessions: 0, avatar: null },
+      { id: 'u7', name: 'anhtuan_92', username: 'anhtuan_92', email: 'anhtuan92@example.com', verified: true, provider: 'LOCAL', role: 'READER', status: 'BANNED', bannedUntil: '21/12/2026', banReason: 'Xúc phạm người dùng khác', comments: 41, joined: '03/08/2026', lastSeen: 'Hôm qua', sessions: 0, avatar: null },
+      { id: 'u12', name: 'Hoàng Nam', username: 'hoangnam', email: 'hoangnam@example.com', verified: true, provider: 'LOCAL', role: 'READER', status: 'ACTIVE', comments: 6, joined: '15/09/2026', lastSeen: 'Đang hoạt động', sessions: 3, avatar: 'te-me' },
+      { id: 'u13', name: 'Lan Phương', username: 'lanphuong', email: 'lanphuong@example.com', verified: false, provider: 'LOCAL', role: 'READER', status: 'ACTIVE', comments: 0, joined: 'Hôm nay', lastSeen: 'Chưa đăng nhập', sessions: 0, avatar: null },
+    ];
+    const state = { q: new URLSearchParams(location.search).get('q') || '', role: '', status: '', provider: '' };
+    $('q').value = state.q;
+
+    const avatar = (u) => u.avatar
+      ? `<div class="avatar shrink-0"><div class="w-9 rounded-full"><img src="https://picsum.photos/seed/${u.avatar}/72/72" alt="" /></div></div>`
+      : `<div class="avatar avatar-placeholder shrink-0"><div class="w-9 rounded-full bg-neutral text-neutral-content text-xs"><span>${esc(u.name.slice(0, 2).toUpperCase())}</span></div></div>`;
+    const providerIcon = (p) => p === 'GOOGLE'
+      ? '<span class="tooltip" data-tip="Đăng nhập bằng Google"><svg aria-label="Google" class="size-3.5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>'
+      : '';
+    const statusBadge = (u) => u.status === 'BANNED'
+      ? `<span class="badge badge-sm badge-error badge-soft whitespace-nowrap tooltip" data-tip="${esc(u.banReason)}">Bị khóa${u.bannedUntil === 'Vĩnh viễn' ? '' : ' đến ' + esc(u.bannedUntil)}</span>`
+      : !u.verified ? '<span class="badge badge-sm badge-warning badge-soft whitespace-nowrap">Chưa xác minh</span>'
+      : '<span class="badge badge-sm badge-success badge-soft whitespace-nowrap">Hoạt động</span>';
+
+    function render() {
+      const q = state.q.toLowerCase();
+      const list = users
+        .filter((u) => !state.role || u.role === state.role)
+        .filter((u) => !state.provider || u.provider === state.provider)
+        .filter((u) => !state.status || (state.status === 'UNVERIFIED' ? !u.verified : u.status === state.status))
+        .filter((u) => !q || [u.name, u.username, u.email].some((s) => s.toLowerCase().includes(q)));
+      $('rows').innerHTML = list.map((u) => {
+        const self = u.id === ME;
+        return `
+        <tr class="${u.status === 'BANNED' ? 'bg-error/10' : ''}">
+          <td>
+            <div class="flex items-center gap-3 min-w-44">
+              ${avatar(u)}
+              <div class="min-w-0">
+                <div class="font-medium flex items-center gap-1.5">${esc(u.name)} ${providerIcon(u.provider)} ${self ? '<span class="badge badge-xs">Bạn</span>' : ''}</div>
+                <div class="text-xs text-base-content/50">@${esc(u.username)}<span class="xl:hidden"> · ${esc(u.email)}</span></div>
+              </div>
+            </div>
+          </td>
+          <td class="hidden xl:table-cell text-sm">${esc(u.email)}</td>
+          <td><span class="badge badge-sm whitespace-nowrap ${ROLES[u.role].cls}">${ROLES[u.role].label}</span></td>
+          <td>${statusBadge(u)}</td>
+          <td class="hidden xl:table-cell text-right tabular-nums">${u.comments ? `<a class="link link-hover" href="comments.html?user=${u.id}">${u.comments}</a>` : '–'}</td>
+          <td class="hidden md:table-cell text-sm text-base-content/70 whitespace-nowrap">${esc(u.lastSeen)}<div class="text-xs text-base-content/50">Tham gia ${esc(u.joined)}</div></td>
+          <td>
+            <button class="btn btn-ghost btn-sm btn-square" popovertarget="menu-${u.id}" style="anchor-name:--row-${u.id}" aria-label="Thao tác cho ${esc(u.name)}">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+            </button>
+            <ul popover id="menu-${u.id}" style="position-anchor:--row-${u.id}" class="dropdown dropdown-end menu bg-base-100 rounded-box w-60 p-2 shadow-lg border border-base-200">
+              ${self ? '<li class="menu-title text-xs font-normal">Không thể đổi vai trò hay khóa chính mình</li>' : `
+              <li><button data-action="role" data-id="${u.id}">Đổi vai trò…</button></li>
+              ${u.status === 'BANNED'
+                ? `<li><button data-action="unban" data-id="${u.id}">Mở khóa</button></li>`
+                : `<li><button class="text-error" data-action="ban" data-id="${u.id}">Khóa tài khoản…</button></li>`}`}
+              ${!u.verified ? `<li><button data-action="verify" data-id="${u.id}">Gửi lại email xác minh</button></li>` : ''}
+              <li><button data-action="logout" data-id="${u.id}" ${u.sessions ? '' : 'disabled class="opacity-50"'}>Đăng xuất mọi thiết bị (${u.sessions})</button></li>
+              ${u.comments ? `<li><a href="comments.html?user=${u.id}">Xem bình luận</a></li>` : ''}
+            </ul>
+          </td>
+        </tr>`;
+      }).join('');
+      $('empty').classList.toggle('hidden', list.length > 0);
+      $('shown').textContent = list.length;
+    }
+
+    let target = null;
+    let confirmAction = null;
+    const askConfirm = (title, text, btn, fn) => {
+      $('confirm-title').textContent = title;
+      $('confirm-text').textContent = text;
+      $('confirm-btn').textContent = btn;
+      confirmAction = fn;
+      $('confirm-modal').showModal();
+    };
+    $('confirm-modal').addEventListener('close', (e) => { if (e.target.returnValue === 'confirm') confirmAction?.(); confirmAction = null; });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close]')) return e.target.closest('dialog').close();
+      const act = e.target.closest('[data-action]');
+      if (!act) return;
+      act.closest('[popover]')?.hidePopover();
+      target = users.find((u) => u.id === act.dataset.id);
+      if (target.id === ME && ['role', 'ban'].includes(act.dataset.action)) return; // backend cũng phải chặn
+      switch (act.dataset.action) {
+        case 'role':
+          $('role-name').textContent = target.name;
+          document.querySelector(`[name=role][value=${target.role}]`).checked = true;
+          $('role-warn').classList.add('hidden');
+          $('role-modal').showModal();
+          break;
+        case 'ban':
+          $('ban-name').textContent = target.name;
+          $('ban-reason').value = '';
+          $('ban-error').classList.add('hidden');
+          $('ban-modal').showModal();
+          break;
+        case 'unban':
+          askConfirm(`Mở khóa ${target.name}?`, `Lý do khóa trước đó: ${target.banReason}. Người dùng có thể đăng nhập và bình luận lại ngay.`, 'Mở khóa', () => {
+            target.status = 'ACTIVE'; delete target.bannedUntil; toast(`Đã mở khóa ${target.name}`); render();
+          });
+          break;
+        case 'logout':
+          // Thu hồi mọi refresh token của user (PLAN mục 2); access token còn tối đa 15 phút
+          askConfirm(`Đăng xuất ${target.name} khỏi mọi thiết bị?`, `${target.sessions} phiên đăng nhập sẽ bị thu hồi. Người dùng cần đăng nhập lại.`, 'Đăng xuất tất cả', () => {
+            target.sessions = 0; toast('Đã thu hồi mọi phiên đăng nhập'); render();
+          });
+          break;
+        case 'verify':
+          toast(`Đã gửi lại email xác minh tới ${target.email}`);
+          break;
+      }
+    });
+
+    document.querySelectorAll('[name=role]').forEach((r) => r.addEventListener('change', () => {
+      $('role-warn').classList.toggle('hidden', !(r.value === 'ADMIN' && r.checked && target.role !== 'ADMIN'));
+    }));
+    $('role-form').addEventListener('submit', () => {
+      const role = document.querySelector('[name=role]:checked').value;
+      if (role === target.role) return;
+      target.role = role;
+      toast(`${target.name} giờ là ${ROLES[role].label}`);
+      render();
+    });
+    $('ban-form').addEventListener('submit', (e) => {
+      if (!$('ban-reason').value.trim()) { e.preventDefault(); $('ban-error').classList.remove('hidden'); $('ban-reason').focus(); return; }
+      const days = +$('ban-duration').value;
+      Object.assign(target, {
+        status: 'BANNED', sessions: 0, banReason: $('ban-reason').value.trim(),
+        bannedUntil: days ? new Date(Date.now() + days * 864e5).toLocaleDateString('vi-VN') : 'Vĩnh viễn',
+      });
+      toast(`Đã khóa ${target.name}`);
+      render();
+    });
+
+    $('q').addEventListener('input', (e) => { state.q = e.target.value.trim(); render(); });
+    for (const k of ['role', 'status', 'provider']) $('f-' + k).addEventListener('change', (e) => { state[k] = e.target.value; render(); });
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Quy tắc chung cho cả monorepo. backend/ và frontend/ có .gitignore riêng cho công cụ của từng bên.
+
+# Biến môi trường và secret: chỉ commit file mẫu
+.env
+.env.*
+!.env.example
+
+# Cấu hình cá nhân của Claude Code (launch.json thì commit để dùng chung)
+.claude/settings.local.json
+
+# IDE và hệ điều hành
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Log
+*.log

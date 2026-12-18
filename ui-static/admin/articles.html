@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý bài viết - TernalExpress Admin</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* Menu thao tác tự lật lên trên khi sát đáy màn hình */
+    [popover].dropdown { position-try-fallbacks: flip-block; }
+  </style>
+</head>
+<body class="font-sans text-base-content">
+  <!-- ===== LAYOUT ADMIN: drawer (sidebar luôn mở từ lg) ===== -->
+  <div class="drawer lg:drawer-open">
+    <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+    <div class="drawer-content flex flex-col min-h-screen bg-base-200">
+      <!-- Topbar -->
+      <header class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-20 px-4 gap-2">
+        <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Mở menu quản trị">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
+        <div class="breadcrumbs text-sm flex-1 min-w-0">
+          <ul>
+            <li><a href="dashboard.html">Quản trị</a></li>
+            <li>Bài viết</li>
+          </ul>
+        </div>
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm hidden sm:inline-flex">Xem trang ↗</a>
+        <div class="dropdown dropdown-end">
+          <button tabindex="0" class="btn btn-ghost btn-sm gap-2 px-1 sm:px-2" aria-label="Tài khoản">
+            <div class="avatar"><div class="w-7 rounded-full"><img src="https://picsum.photos/seed/te-author/64/64" alt="" /></div></div>
+            <span class="hidden sm:inline">Minh An</span>
+            <span class="badge badge-sm badge-soft badge-primary hidden sm:inline-flex">Editor</span>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-48 p-2 shadow-lg border border-base-200">
+            <li><a href="../account/profile.html">Trang cá nhân</a></li>
+            <li><a href="../login.html">Đăng xuất</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-6 flex flex-col gap-4">
+        <!-- Tiêu đề trang -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold">Bài viết</h1>
+            <p class="text-sm text-base-content/60">Quản lý, xuất bản và hẹn giờ bài viết.</p>
+          </div>
+          <a href="article-editor.html" class="btn btn-primary">
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            Viết bài mới
+          </a>
+        </div>
+
+        <div class="card bg-base-100 border border-base-300">
+          <!-- Tab trạng thái -->
+          <div role="tablist" class="tabs tabs-border px-2 overflow-x-auto flex-nowrap" id="status-tabs"></div>
+
+          <!-- Bộ lọc -->
+          <div class="flex flex-wrap gap-2 p-4 border-b border-base-300">
+            <label class="input input-sm w-full sm:w-72">
+              <svg class="size-4 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="q" placeholder="Tìm theo tiêu đề hoặc ID..." aria-label="Tìm bài viết" />
+            </label>
+            <select id="category" class="select select-sm w-full sm:w-44" aria-label="Lọc theo danh mục">
+              <option value="">Tất cả danh mục</option>
+            </select>
+            <select id="sort" class="select select-sm w-full sm:w-44" aria-label="Sắp xếp">
+              <option value="updated">Cập nhật gần nhất</option>
+              <option value="views">Lượt xem cao nhất</option>
+              <option value="comments">Nhiều bình luận nhất</option>
+            </select>
+          </div>
+
+          <!-- Thanh thao tác hàng loạt -->
+          <div id="bulk-bar" class="hidden items-center gap-3 px-4 py-2 bg-primary/10 border-b border-base-300 text-sm">
+            <span><b id="bulk-count">0</b> bài đã chọn</span>
+            <button type="button" class="btn btn-xs" data-bulk="archive">Lưu trữ</button>
+            <button type="button" class="btn btn-xs btn-error btn-outline" data-bulk="delete">Xóa</button>
+            <button type="button" class="btn btn-xs btn-ghost ml-auto" id="bulk-clear">Bỏ chọn</button>
+          </div>
+
+          <!-- Bảng -->
+          <div class="overflow-x-auto">
+            <table class="table table-sm md:table-md">
+              <thead>
+                <tr>
+                  <th class="w-10"><input type="checkbox" class="checkbox checkbox-sm" id="select-all" aria-label="Chọn tất cả" /></th>
+                  <th>Bài viết</th>
+                  <th class="hidden md:table-cell">Danh mục</th>
+                  <th class="hidden lg:table-cell">Tác giả</th>
+                  <th>Trạng thái</th>
+                  <th class="hidden md:table-cell">Thời gian</th>
+                  <th class="hidden xl:table-cell text-right">Lượt xem</th>
+                  <th class="hidden xl:table-cell text-right">Bình luận</th>
+                  <th class="w-10"><span class="sr-only">Thao tác</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+
+          <!-- Trạng thái rỗng -->
+          <div id="empty" class="hidden flex-col items-center gap-2 py-16 text-center">
+            <svg class="size-12 text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2zM7 9h5M7 13h10M7 17h6"/></svg>
+            <p class="font-medium">Không tìm thấy bài viết nào</p>
+            <p class="text-sm text-base-content/60">Thử đổi bộ lọc hoặc từ khóa tìm kiếm.</p>
+          </div>
+
+          <!-- Phân trang -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 border-t border-base-300 text-sm">
+            <span class="text-base-content/60">Hiển thị <b id="shown">0</b> / <b>248</b> bài</span>
+            <div class="join">
+              <button class="join-item btn btn-sm" disabled aria-label="Trang trước">«</button>
+              <button class="join-item btn btn-sm btn-active" aria-current="page">1</button>
+              <button class="join-item btn btn-sm">2</button>
+              <button class="join-item btn btn-sm">3</button>
+              <button class="join-item btn btn-sm btn-disabled">…</button>
+              <button class="join-item btn btn-sm">25</button>
+              <button class="join-item btn btn-sm" aria-label="Trang sau">»</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="drawer-side z-30">
+      <label for="admin-drawer" aria-label="Đóng menu" class="drawer-overlay"></label>
+      <aside class="bg-base-100 border-r border-base-300 min-h-full w-64 flex flex-col">
+        <a href="dashboard.html" class="h-16 flex items-center px-6 font-serif text-xl font-bold border-b border-base-300">
+          <span class="text-primary">Ternal</span>Express
+          <span class="badge badge-xs badge-neutral ml-2 font-sans">Admin</span>
+        </a>
+        <ul class="menu w-full p-3 gap-1">
+          <li><a href="dashboard.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v4h-6zM14 13h6v6h-6zM4 15h6v4H4z"/></svg>Tổng quan</a></li>
+
+          <li class="menu-title mt-2">Nội dung</li>
+          <li><a href="articles.html" class="menu-active" aria-current="page">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2zM7 9h5M7 13h10M7 17h6"/></svg>Bài viết</a></li>
+          <li><a href="categories.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Danh mục</a></li>
+
+          <li class="menu-title mt-2">Cộng đồng</li>
+          <li><a href="comments.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>Bình luận</a></li>
+          <li><a href="reports.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Báo cáo vi phạm<span class="badge badge-sm badge-error">7</span></a></li>
+
+          <!-- Chỉ ADMIN thấy nhóm dưới -->
+          <li class="menu-title mt-2">Hệ thống</li>
+          <li><a href="moderation-logs.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Kiểm duyệt AI</a></li>
+          <li><a href="users.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></svg>Người dùng</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== MODAL XÁC NHẬN XÓA ===== -->
+  <dialog id="confirm-modal" class="modal">
+    <form method="dialog" class="modal-box">
+      <h3 class="text-lg font-bold">Xóa bài viết?</h3>
+      <p class="py-3 text-sm" id="confirm-text"></p>
+      <div role="alert" class="alert alert-warning alert-soft text-sm">Hành động này không thể hoàn tác. Lịch sử phiên bản và bình luận của bài cũng sẽ bị xóa.</div>
+      <div class="modal-action">
+        <button value="cancel" class="btn btn-ghost">Hủy</button>
+        <button value="confirm" class="btn btn-error">Xóa vĩnh viễn</button>
+      </div>
+    </form>
+    <form method="dialog" class="modal-backdrop"><button>Đóng</button></form>
+  </dialog>
+
+  <div class="toast toast-end z-50" id="toast" aria-live="polite"></div>
+
+  <script>
+    // Dữ liệu giả; khi lên Next.js sẽ thay bằng GET /api/v1/admin/articles?status=&q=&categoryId=&sort=&page=
+    // Cách render bằng mảng dữ liệu cố ý giống component React để dễ chuyển đổi.
+    const STATUS = {
+      DRAFT:     { label: 'Nháp',          cls: 'badge-ghost' },
+      SCHEDULED: { label: 'Hẹn giờ',       cls: 'badge-info badge-soft' },
+      PUBLISHED: { label: 'Đã xuất bản',   cls: 'badge-success badge-soft' },
+      ARCHIVED:  { label: 'Lưu trữ',       cls: 'badge-neutral badge-soft' },
+    };
+    let articles = [
+      { id: 4812345, title: 'Tuyến vành đai mới thông xe sớm hai tháng, giảm ùn tắc cửa ngõ phía Đông', category: 'Thời sự', author: 'Minh An', status: 'PUBLISHED', time: '14/12/2026 08:30', views: 18420, comments: 128, img: 'te-hero' },
+      { id: 4812344, title: 'Giá vàng trong nước lập đỉnh mới, chênh lệch với thế giới thu hẹp', category: 'Kinh doanh', author: 'Thanh Tâm', status: 'PUBLISHED', time: '14/12/2026 07:15', views: 25310, comments: 76, img: 'te-s1' },
+      { id: 4812350, title: 'Tọa đàm trực tuyến: Chuyển đổi số trong giáo dục phổ thông', category: 'Giáo dục', author: 'Minh An', status: 'SCHEDULED', time: '15/12/2026 09:00', views: 0, comments: 0, img: 'te-l4' },
+      { id: 4812351, title: 'Kết quả bốc thăm vòng bảng giải bóng đá khu vực', category: 'Thể thao', author: 'Quang Huy', status: 'SCHEDULED', time: '16/12/2026 20:00', views: 0, comments: 0, img: 'te-s2' },
+      { id: 4812352, title: 'Bản nháp: Phỏng vấn nhóm nghiên cứu cảm biến độ mặn', category: 'Khoa học', author: 'Minh An', status: 'DRAFT', time: 'Sửa 10 phút trước', views: 0, comments: 0, img: 'te-s3' },
+      { id: 4812353, title: 'Chưa đặt tiêu đề', category: 'Số hóa', author: 'Thanh Tâm', status: 'DRAFT', time: 'Sửa 2 giờ trước', views: 0, comments: 0, img: null },
+      { id: 4812340, title: 'Ngân hàng đồng loạt giảm lãi suất cho vay mua nhà cuối năm', category: 'Kinh doanh', author: 'Thanh Tâm', status: 'PUBLISHED', time: '13/12/2026 16:40', views: 9120, comments: 45, img: 'te-l1' },
+      { id: 4812338, title: 'Hội nghị khí hậu khu vực thống nhất lộ trình cắt giảm khí thải đến 2035', category: 'Thế giới', author: 'Quang Huy', status: 'PUBLISHED', time: '13/12/2026 10:05', views: 6730, comments: 8, img: 'te-l3' },
+      { id: 4812301, title: 'Lịch nghỉ Tết dương lịch 2026 của học sinh cả nước', category: 'Giáo dục', author: 'Minh An', status: 'ARCHIVED', time: '20/12/2025 08:00', views: 54210, comments: 312, img: 'te-l5' },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = (n) => n.toLocaleString('vi-VN');
+    const state = { status: '', q: '', category: '', sort: 'updated', selected: new Set() };
+
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+      $('toast').append(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+
+    // Danh mục cho bộ lọc
+    for (const c of [...new Set(articles.map((a) => a.category))]) $('category').add(new Option(c, c));
+
+    function renderTabs() {
+      const count = (s) => articles.filter((a) => !s || a.status === s).length;
+      const tabs = [['', 'Tất cả'], ...Object.entries(STATUS).map(([k, v]) => [k, v.label])];
+      $('status-tabs').innerHTML = tabs.map(([k, label]) => `
+        <button role="tab" class="tab shrink-0 whitespace-nowrap ${state.status === k ? 'tab-active' : ''}" aria-selected="${state.status === k}" data-status="${k}">
+          ${label}<span class="badge badge-sm ml-2">${count(k)}</span>
+        </button>`).join('');
+    }
+
+    function renderRows() {
+      const q = state.q.toLowerCase();
+      const list = articles
+        .filter((a) => !state.status || a.status === state.status)
+        .filter((a) => !state.category || a.category === state.category)
+        .filter((a) => !q || a.title.toLowerCase().includes(q) || String(a.id).includes(q))
+        .sort((a, b) => state.sort === 'views' ? b.views - a.views : state.sort === 'comments' ? b.comments - a.comments : 0);
+
+      $('rows').innerHTML = list.map((a) => `
+        <tr class="hover:bg-base-200/50 ${state.selected.has(a.id) ? 'bg-primary/10' : ''}">
+          <td><input type="checkbox" class="checkbox checkbox-sm" data-select="${a.id}" ${state.selected.has(a.id) ? 'checked' : ''} aria-label="Chọn bài ${a.id}" /></td>
+          <td>
+            <div class="flex items-center gap-3 min-w-40 sm:min-w-56">
+              ${a.img
+                ? `<img src="https://picsum.photos/seed/${a.img}/120/72" alt="" class="hidden sm:block w-16 aspect-[5/3] object-cover rounded shrink-0" loading="lazy" />`
+                : `<div class="hidden sm:grid w-16 aspect-[5/3] rounded bg-base-200 shrink-0 place-items-center text-base-content/30 text-xs">No img</div>`}
+              <div class="min-w-0">
+                <a href="article-editor.html?id=${a.id}" class="font-medium hover:text-primary line-clamp-2 ${a.title === 'Chưa đặt tiêu đề' ? 'italic text-base-content/50' : ''}">${esc(a.title)}</a>
+                <div class="text-xs text-base-content/50 mt-0.5">#${a.id}<span class="md:hidden"> · ${esc(a.category)}</span></div>
+              </div>
+            </div>
+          </td>
+          <td class="hidden md:table-cell whitespace-nowrap">${esc(a.category)}</td>
+          <td class="hidden lg:table-cell whitespace-nowrap">${esc(a.author)}</td>
+          <td><span class="badge badge-sm whitespace-nowrap ${STATUS[a.status].cls}">${STATUS[a.status].label}</span></td>
+          <td class="hidden md:table-cell whitespace-nowrap text-sm text-base-content/70">
+            ${a.status === 'SCHEDULED' ? '<span class="text-info">⏱</span> ' : ''}${esc(a.time)}
+          </td>
+          <td class="hidden xl:table-cell text-right tabular-nums">${a.views ? fmt(a.views) : '–'}</td>
+          <td class="hidden xl:table-cell text-right tabular-nums">${a.comments ? fmt(a.comments) : '–'}</td>
+          <td>
+            <!-- Popover nằm ở top layer nên không bị overflow của bảng cắt mất.
+                 shortcut: cần CSS anchor positioning (Chrome/Edge/Safari mới); trình duyệt cũ menu sẽ lệch vị trí, đủ cho trang admin nội bộ. -->
+            <button class="btn btn-ghost btn-sm btn-square" popovertarget="menu-${a.id}" style="anchor-name:--row-${a.id}" aria-label="Thao tác cho bài ${a.id}">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+            </button>
+            <ul popover id="menu-${a.id}" style="position-anchor:--row-${a.id}" class="dropdown dropdown-end menu bg-base-100 rounded-box w-48 p-2 shadow-lg border border-base-200">
+                <li><a href="article-editor.html?id=${a.id}">Chỉnh sửa</a></li>
+                <li><a href="article-history.html?id=${a.id}">Lịch sử phiên bản</a></li>
+                ${a.status === 'PUBLISHED' ? `<li><a href="../article.html" target="_blank">Xem trên trang ↗</a></li>` : ''}
+                ${a.status === 'SCHEDULED' ? `<li><button data-action="unschedule" data-id="${a.id}">Hủy hẹn giờ</button></li>` : ''}
+                ${a.status !== 'ARCHIVED' ? `<li><button data-action="archive" data-id="${a.id}">Lưu trữ</button></li>` : ''}
+                <li><button class="text-error" data-action="delete" data-id="${a.id}">Xóa</button></li>
+            </ul>
+          </td>
+        </tr>`).join('');
+
+      $('empty').classList.toggle('hidden', list.length > 0);
+      $('empty').classList.toggle('flex', list.length === 0);
+      $('shown').textContent = list.length;
+      const visibleIds = list.map((a) => a.id);
+      $('select-all').checked = visibleIds.length > 0 && visibleIds.every((id) => state.selected.has(id));
+      $('select-all').dataset.ids = visibleIds.join(',');
+      $('bulk-bar').classList.toggle('hidden', state.selected.size === 0);
+      $('bulk-bar').classList.toggle('flex', state.selected.size > 0);
+      $('bulk-count').textContent = state.selected.size;
+    }
+
+    const render = () => { renderTabs(); renderRows(); };
+
+    $('status-tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-status]');
+      if (tab) { state.status = tab.dataset.status; render(); }
+    });
+    $('q').addEventListener('input', (e) => { state.q = e.target.value.trim(); renderRows(); });
+    $('category').addEventListener('change', (e) => { state.category = e.target.value; renderRows(); });
+    $('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderRows(); });
+
+    $('select-all').addEventListener('change', (e) => {
+      const ids = e.target.dataset.ids ? e.target.dataset.ids.split(',').map(Number) : [];
+      ids.forEach((id) => e.target.checked ? state.selected.add(id) : state.selected.delete(id));
+      renderRows();
+    });
+    $('bulk-clear').addEventListener('click', () => { state.selected.clear(); renderRows(); });
+
+    // Xác nhận xóa: dùng chung cho xóa 1 bài và xóa hàng loạt
+    let pendingDelete = [];
+    const askDelete = (ids) => {
+      pendingDelete = ids;
+      $('confirm-text').textContent = ids.length === 1
+        ? `Bài "${articles.find((a) => a.id === ids[0]).title}" sẽ bị xóa.`
+        : `${ids.length} bài viết đã chọn sẽ bị xóa.`;
+      $('confirm-modal').showModal();
+    };
+    $('confirm-modal').addEventListener('close', (e) => {
+      if (e.target.returnValue !== 'confirm') return;
+      articles = articles.filter((a) => !pendingDelete.includes(a.id));
+      pendingDelete.forEach((id) => state.selected.delete(id));
+      toast(`Đã xóa ${pendingDelete.length} bài viết`);
+      render();
+    });
+
+    const archive = (ids) => {
+      articles.forEach((a) => { if (ids.includes(a.id)) a.status = 'ARCHIVED'; });
+      ids.forEach((id) => state.selected.delete(id));
+      toast(`Đã lưu trữ ${ids.length} bài viết`);
+      render();
+    };
+
+    document.addEventListener('click', (e) => {
+      const sel = e.target.closest('[data-select]');
+      if (sel) { const id = +sel.dataset.select; sel.checked ? state.selected.add(id) : state.selected.delete(id); renderRows(); return; }
+
+      const act = e.target.closest('[data-action]');
+      if (act) {
+        act.closest('[popover]')?.hidePopover();
+        const id = +act.dataset.id;
+        if (act.dataset.action === 'delete') askDelete([id]);
+        if (act.dataset.action === 'archive') archive([id]);
+        if (act.dataset.action === 'unschedule') {
+          articles.find((a) => a.id === id).status = 'DRAFT';
+          toast('Đã hủy hẹn giờ, bài chuyển về Nháp');
+          render();
+        }
+        return;
+      }
+
+      const bulk = e.target.closest('[data-bulk]');
+      if (bulk) {
+        const ids = [...state.selected];
+        bulk.dataset.bulk === 'delete' ? askDelete(ids) : archive(ids);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

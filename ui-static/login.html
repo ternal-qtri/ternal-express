@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - TernalExpress</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-base-200 font-sans text-base-content min-h-screen flex flex-col">
+
+  <header class="bg-base-100 border-b border-base-200">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-baseline gap-0.5 font-serif text-2xl md:text-3xl font-bold tracking-tight" aria-label="TernalExpress - Trang chủ">
+        <span class="text-primary">Ternal</span><span>Express</span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="card bg-base-100 w-full max-w-md shadow-sm border border-base-300">
+      <div class="card-body gap-5 p-6 sm:p-8">
+        <div class="text-center">
+          <h1 class="font-serif text-2xl font-bold">Đăng nhập</h1>
+          <p class="text-sm text-base-content/70 mt-1">Đăng nhập để bình luận và theo dõi tin tức bạn quan tâm.</p>
+        </div>
+
+        <!-- Đăng nhập Google: trỏ tới endpoint OAuth2 của Spring Security -->
+        <a href="/oauth2/authorization/google" class="btn bg-white text-black border-base-300 hover:bg-base-200 w-full">
+          <svg aria-hidden="true" class="size-5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Tiếp tục với Google
+        </a>
+
+        <div class="divider text-xs text-base-content/60 my-0">hoặc đăng nhập bằng tài khoản</div>
+
+        <div id="form-alert" aria-live="assertive"></div>
+
+        <form id="login-form" class="flex flex-col gap-4" novalidate>
+          <fieldset class="fieldset p-0">
+            <label for="username" class="fieldset-legend pb-1">Tên đăng nhập hoặc email</label>
+            <input id="username" name="username" type="text" class="input w-full" autocomplete="username" required autofocus />
+            <p class="text-error text-xs hidden" data-error-for="username">Vui lòng nhập tên đăng nhập hoặc email.</p>
+          </fieldset>
+
+          <fieldset class="fieldset p-0">
+            <div class="flex items-center justify-between">
+              <label for="password" class="fieldset-legend pb-1">Mật khẩu</label>
+              <a href="forgot-password.html" class="link link-primary text-xs">Quên mật khẩu?</a>
+            </div>
+            <label class="input w-full">
+              <input id="password" name="password" type="password" autocomplete="current-password" required />
+              <button type="button" id="toggle-password" class="btn btn-ghost btn-xs btn-square -mr-2" aria-label="Hiện mật khẩu" aria-pressed="false">
+                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </label>
+            <p class="text-error text-xs hidden" data-error-for="password">Vui lòng nhập mật khẩu.</p>
+          </fieldset>
+
+          <label class="flex items-center gap-2 text-sm cursor-pointer w-fit">
+            <input type="checkbox" name="rememberMe" class="checkbox checkbox-sm checkbox-primary" checked />
+            Ghi nhớ đăng nhập trên thiết bị này
+          </label>
+
+          <button type="submit" class="btn btn-primary w-full">Đăng nhập</button>
+        </form>
+
+        <p class="text-center text-sm">
+          Chưa có tài khoản? <a href="register.html" class="link link-primary font-semibold">Đăng ký ngay</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-base-content/60 py-4">© 2026 TernalExpress. Nội dung chỉ mang tính minh họa.</footer>
+
+  <script>
+    // JS chỉ mô phỏng UI. Demo: mật khẩu "sai" → lỗi thông tin đăng nhập; "khoa" → tài khoản bị khóa;
+    // sai 3 lần liên tiếp → bị giới hạn (mô phỏng rate limit 429 của backend).
+    const form = document.getElementById('login-form');
+    const alertBox = document.getElementById('form-alert');
+    const pwd = document.getElementById('password');
+    let failures = 0;
+
+    document.getElementById('toggle-password').addEventListener('click', (e) => {
+      const show = pwd.type === 'password';
+      pwd.type = show ? 'text' : 'password';
+      e.currentTarget.setAttribute('aria-pressed', show);
+      e.currentTarget.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
+
+    const showAlert = (msg, type = 'error') => {
+      alertBox.innerHTML = `<div role="alert" class="alert alert-${type} alert-soft text-sm"><span></span></div>`;
+      alertBox.querySelector('span').textContent = msg;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alertBox.innerHTML = '';
+
+      let valid = true;
+      for (const field of form.querySelectorAll('input[required]')) {
+        const empty = !field.value.trim();
+        field.classList.toggle('input-error', empty);
+        field.closest('label.input')?.classList.toggle('input-error', empty);
+        field.setAttribute('aria-invalid', empty);
+        form.querySelector(`[data-error-for="${field.id}"]`).classList.toggle('hidden', !empty);
+        if (empty && valid) { field.focus(); valid = false; }
+      }
+      if (!valid) return;
+
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading loading-spinner loading-sm"></span> Đang đăng nhập';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Đăng nhập';
+        if (failures >= 3) return showAlert('Bạn đã thử quá nhiều lần. Vui lòng thử lại sau 1 phút.', 'warning');
+        if (pwd.value === 'khoa') return showAlert('Tài khoản của bạn đã bị khóa. Liên hệ quản trị viên để biết thêm chi tiết.');
+        if (pwd.value === 'sai') {
+          failures++;
+          pwd.value = '';
+          pwd.focus();
+          return showAlert('Tên đăng nhập hoặc mật khẩu không đúng.');
+        }
+        location.href = 'index.html';
+      }, 800);
+    });
+  </script>
+</body>
+</html>

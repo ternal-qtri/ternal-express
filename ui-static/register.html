@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký - TernalExpress</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-base-200 font-sans text-base-content min-h-screen flex flex-col">
+
+  <header class="bg-base-100 border-b border-base-200">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-baseline gap-0.5 font-serif text-2xl md:text-3xl font-bold tracking-tight" aria-label="TernalExpress - Trang chủ">
+        <span class="text-primary">Ternal</span><span>Express</span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="card bg-base-100 w-full max-w-md shadow-sm border border-base-300">
+
+      <!-- ===== FORM ĐĂNG KÝ ===== -->
+      <div id="register-panel" class="card-body gap-5 p-6 sm:p-8">
+        <div class="text-center">
+          <h1 class="font-serif text-2xl font-bold">Tạo tài khoản</h1>
+          <p class="text-sm text-base-content/70 mt-1">Tham gia bình luận và thảo luận cùng cộng đồng độc giả.</p>
+        </div>
+
+        <a href="/oauth2/authorization/google" class="btn bg-white text-black border-base-300 hover:bg-base-200 w-full">
+          <svg aria-hidden="true" class="size-5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Đăng ký với Google
+        </a>
+
+        <div class="divider text-xs text-base-content/60 my-0">hoặc đăng ký bằng email</div>
+
+        <div id="form-alert" aria-live="assertive"></div>
+
+        <form id="register-form" class="flex flex-col gap-4" novalidate>
+          <fieldset class="fieldset p-0">
+            <label for="displayName" class="fieldset-legend pb-1">Tên hiển thị</label>
+            <input id="displayName" name="displayName" type="text" class="input w-full" autocomplete="name" maxlength="50" required autofocus />
+            <p class="text-xs text-error hidden" data-error-for="displayName"></p>
+          </fieldset>
+
+          <fieldset class="fieldset p-0">
+            <label for="username" class="fieldset-legend pb-1">Tên đăng nhập</label>
+            <input id="username" name="username" type="text" class="input w-full" autocomplete="username" maxlength="30" required aria-describedby="username-hint" />
+            <p id="username-hint" class="text-xs text-base-content/60">3–30 ký tự: chữ thường không dấu, số, dấu gạch dưới.</p>
+            <p class="text-xs text-error hidden" data-error-for="username"></p>
+          </fieldset>
+
+          <fieldset class="fieldset p-0">
+            <label for="email" class="fieldset-legend pb-1">Email</label>
+            <input id="email" name="email" type="email" class="input w-full" autocomplete="email" required />
+            <p class="text-xs text-error hidden" data-error-for="email"></p>
+          </fieldset>
+
+          <fieldset class="fieldset p-0">
+            <label for="password" class="fieldset-legend pb-1">Mật khẩu</label>
+            <label class="input w-full" data-wrap="password">
+              <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="strength-label" />
+              <button type="button" class="btn btn-ghost btn-xs btn-square -mr-2" data-toggle="password" aria-label="Hiện mật khẩu" aria-pressed="false">
+                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </label>
+            <progress id="strength-bar" class="progress w-full h-1.5 mt-1" value="0" max="4" aria-hidden="true"></progress>
+            <p id="strength-label" class="text-xs text-base-content/60">Tối thiểu 8 ký tự, gồm chữ và số.</p>
+            <p class="text-xs text-error hidden" data-error-for="password"></p>
+          </fieldset>
+
+          <fieldset class="fieldset p-0">
+            <label for="confirmPassword" class="fieldset-legend pb-1">Nhập lại mật khẩu</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" class="input w-full" autocomplete="new-password" required />
+            <p class="text-xs text-error hidden" data-error-for="confirmPassword"></p>
+          </fieldset>
+
+          <div>
+            <label class="flex items-start gap-2 text-sm cursor-pointer">
+              <input id="terms" type="checkbox" name="terms" class="checkbox checkbox-sm checkbox-primary mt-0.5" required />
+              <span>Tôi đồng ý với <a href="#" class="link link-primary">Điều khoản sử dụng</a> và <a href="#" class="link link-primary">Quy định bình luận</a>.</span>
+            </label>
+            <p class="text-xs text-error hidden mt-1" data-error-for="terms"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full">Tạo tài khoản</button>
+        </form>
+
+        <p class="text-center text-sm">
+          Đã có tài khoản? <a href="login.html" class="link link-primary font-semibold">Đăng nhập</a>
+        </p>
+      </div>
+
+      <!-- ===== THÀNH CÔNG: chờ xác minh email ===== -->
+      <div id="success-panel" class="card-body items-center text-center gap-4 p-6 sm:p-8 hidden" tabindex="-1">
+        <div class="size-16 rounded-full bg-primary/10 text-primary grid place-items-center">
+          <svg class="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+        </div>
+        <h1 class="font-serif text-2xl font-bold">Kiểm tra email của bạn</h1>
+        <p class="text-sm text-base-content/80">Chúng tôi đã gửi liên kết xác minh tới <b id="sent-to"></b>. Liên kết có hiệu lực trong 24 giờ.</p>
+        <p class="text-xs text-base-content/60">Không thấy email? Hãy kiểm tra thư mục Spam.</p>
+        <button type="button" id="resend" class="btn btn-outline btn-sm">Gửi lại email</button>
+        <a href="login.html" class="link link-primary text-sm">Về trang đăng nhập</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-base-content/60 py-4">© 2026 TernalExpress. Nội dung chỉ mang tính minh họa.</footer>
+
+  <script>
+    // JS chỉ mô phỏng UI. Quy tắc validate phải giống hệt @Valid ở backend (backend mới là nơi kiểm tra thật).
+    // Demo lỗi từ server (409): username "admin" hoặc email "taken@example.com" đã tồn tại.
+    const form = document.getElementById('register-form');
+    const $ = (id) => document.getElementById(id);
+
+    const rules = {
+      displayName: (v) => v.trim().length < 2 ? 'Tên hiển thị cần ít nhất 2 ký tự.' : '',
+      username: (v) => !/^[a-z0-9_]{3,30}$/.test(v) ? 'Tên đăng nhập chỉ gồm chữ thường không dấu, số, dấu gạch dưới (3–30 ký tự).' : '',
+      email: (v) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Email không hợp lệ.' : '',
+      password: (v) => v.length < 8 || !/[a-zA-Z]/.test(v) || !/\d/.test(v) ? 'Mật khẩu cần tối thiểu 8 ký tự, gồm cả chữ và số.' : '',
+      confirmPassword: (v) => !v ? 'Vui lòng nhập lại mật khẩu.' : v !== $('password').value ? 'Mật khẩu nhập lại không khớp.' : '',
+      terms: (_, el) => !el.checked ? 'Bạn cần đồng ý với điều khoản để tiếp tục.' : '',
+    };
+
+    const setError = (id, msg) => {
+      const el = $(id);
+      const p = form.querySelector(`[data-error-for="${id}"]`);
+      p.textContent = msg;
+      p.classList.toggle('hidden', !msg);
+      el.setAttribute('aria-invalid', !!msg);
+      (form.querySelector(`[data-wrap="${id}"]`) || el).classList.toggle(id === 'terms' ? 'checkbox-error' : 'input-error', !!msg);
+    };
+    const check = (id) => { const msg = rules[id]($(id).value, $(id)); setError(id, msg); return !msg; };
+
+    // Validate khi rời ô (không làm phiền khi đang gõ)
+    for (const id of Object.keys(rules)) $(id).addEventListener('blur', () => $(id).value && check(id));
+
+    // Độ mạnh mật khẩu
+    const strengthText = ['Tối thiểu 8 ký tự, gồm chữ và số.', 'Yếu', 'Trung bình', 'Khá', 'Mạnh'];
+    const strengthColor = ['', 'progress-error', 'progress-warning', 'progress-info', 'progress-success'];
+    $('password').addEventListener('input', (e) => {
+      const v = e.target.value;
+      const score = !v ? 0 : [v.length >= 8, /[a-z]/.test(v) && /[A-Z]/.test(v), /\d/.test(v), /[^a-zA-Z0-9]/.test(v) || v.length >= 12]
+        .filter(Boolean).length || 1;
+      const bar = $('strength-bar');
+      bar.value = score;
+      bar.className = `progress w-full h-1.5 mt-1 ${strengthColor[score]}`;
+      $('strength-label').textContent = score ? `Độ mạnh: ${strengthText[score]}` : strengthText[0];
+    });
+
+    document.querySelector('[data-toggle="password"]').addEventListener('click', (e) => {
+      const show = $('password').type === 'password';
+      for (const id of ['password', 'confirmPassword']) $(id).type = show ? 'text' : 'password';
+      e.currentTarget.setAttribute('aria-pressed', show);
+      e.currentTarget.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('form-alert').innerHTML = '';
+      const invalid = Object.keys(rules).filter((id) => !check(id));
+      if (invalid.length) return $(invalid[0]).focus();
+
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading loading-spinner loading-sm"></span> Đang tạo tài khoản';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Tạo tài khoản';
+        if ($('username').value === 'admin') { setError('username', 'Tên đăng nhập này đã được sử dụng.'); return $('username').focus(); }
+        if ($('email').value === 'taken@example.com') { setError('email', 'Email này đã được đăng ký. Bạn có muốn đăng nhập?'); return $('email').focus(); }
+
+        $('sent-to').textContent = $('email').value;
+        $('register-panel').classList.add('hidden');
+        $('success-panel').classList.remove('hidden');
+        $('success-panel').focus();
+      }, 900);
+    });
+
+    $('resend').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      let s = 60;
+      btn.disabled = true;
+      const tick = () => { btn.textContent = `Gửi lại sau ${s}s`; if (s-- === 0) { btn.disabled = false; btn.textContent = 'Gửi lại email'; } else setTimeout(tick, 1000); };
+      tick();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan - TernalExpress Admin</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Noto Serif", ui-serif, Georgia, serif;
+    }
+    [data-theme="light"] {
+      --color-primary: #0f766e;
+      --color-primary-content: #ffffff;
+    }
+    /* Menu thao tác tự lật lên trên khi sát đáy màn hình */
+    [popover].dropdown { position-try-fallbacks: flip-block; }
+  </style>
+</head>
+<body class="font-sans text-base-content">
+  <!-- ===== LAYOUT ADMIN: drawer (sidebar luôn mở từ lg) ===== -->
+  <div class="drawer lg:drawer-open">
+    <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+    <div class="drawer-content flex flex-col min-h-screen bg-base-200">
+      <!-- Topbar -->
+      <header class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-20 px-4 gap-2">
+        <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Mở menu quản trị">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </label>
+        <div class="breadcrumbs text-sm flex-1 min-w-0">
+          <ul>
+            <li><a href="dashboard.html">Quản trị</a></li>
+            <li>Tổng quan</li>
+          </ul>
+        </div>
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm hidden sm:inline-flex">Xem trang ↗</a>
+        <div class="dropdown dropdown-end">
+          <button tabindex="0" class="btn btn-ghost btn-sm gap-2 px-1 sm:px-2" aria-label="Tài khoản">
+            <div class="avatar"><div class="w-7 rounded-full"><img src="https://picsum.photos/seed/te-author/64/64" alt="" /></div></div>
+            <span class="hidden sm:inline">Minh An</span>
+            <span class="badge badge-sm badge-soft badge-primary hidden sm:inline-flex">Editor</span>
+          </button>
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-30 mt-2 w-48 p-2 shadow-lg border border-base-200">
+            <li><a href="../account/profile.html">Trang cá nhân</a></li>
+            <li><a href="../login.html">Đăng xuất</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="p-4 md:p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold">Chào Minh An 👋</h1>
+            <p class="text-sm text-base-content/60" id="today"></p>
+          </div>
+          <a href="article-editor.html" class="btn btn-primary">
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            Viết bài mới
+          </a>
+        </div>
+
+        <!-- Việc cần làm -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="reports.html" class="card bg-base-100 border border-base-300 hover:border-error transition-colors">
+            <div class="card-body p-4 flex-row items-center gap-4">
+              <div class="size-11 rounded-full bg-error/10 text-error grid place-items-center text-lg" aria-hidden="true">🚩</div>
+              <div><p class="text-2xl font-bold">4</p><p class="text-sm text-base-content/70">Báo cáo chờ xử lý</p></div>
+            </div>
+          </a>
+          <a href="comments.html" class="card bg-base-100 border border-base-300 hover:border-warning transition-colors">
+            <div class="card-body p-4 flex-row items-center gap-4">
+              <div class="size-11 rounded-full bg-warning/10 text-warning grid place-items-center text-lg" aria-hidden="true">👁</div>
+              <div><p class="text-2xl font-bold">2</p><p class="text-sm text-base-content/70">Bình luận đang tự ẩn</p></div>
+            </div>
+          </a>
+          <a href="articles.html" class="card bg-base-100 border border-base-300 hover:border-primary transition-colors">
+            <div class="card-body p-4 flex-row items-center gap-4">
+              <div class="size-11 rounded-full bg-primary/10 text-primary grid place-items-center text-lg" aria-hidden="true">✎</div>
+              <div><p class="text-2xl font-bold">2</p><p class="text-sm text-base-content/70">Bản nháp của bạn</p></div>
+            </div>
+          </a>
+        </div>
+
+        <!-- KPI 24h -->
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="card bg-base-100 border border-base-300"><div class="card-body p-4 gap-1">
+            <p class="text-sm text-base-content/60">Lượt xem 24h</p>
+            <p class="text-3xl font-bold tabular-nums">186.420</p>
+            <p class="text-xs text-base-content/60">▲ 12% so với hôm qua</p>
+          </div></div>
+          <div class="card bg-base-100 border border-base-300"><div class="card-body p-4 gap-1">
+            <p class="text-sm text-base-content/60">Bài xuất bản hôm nay</p>
+            <p class="text-3xl font-bold tabular-nums">14</p>
+            <p class="text-xs text-base-content/60">2 bài đang hẹn giờ</p>
+          </div></div>
+          <div class="card bg-base-100 border border-base-300"><div class="card-body p-4 gap-1">
+            <p class="text-sm text-base-content/60">Bình luận mới</p>
+            <p class="text-3xl font-bold tabular-nums">1.128</p>
+            <p class="text-xs text-base-content/60">156 bị AI chặn · <a href="moderation-logs.html" class="link">xem</a></p>
+          </div></div>
+          <div class="card bg-base-100 border border-base-300"><div class="card-body p-4 gap-1">
+            <p class="text-sm text-base-content/60">Người dùng mới</p>
+            <p class="text-3xl font-bold tabular-nums">87</p>
+            <p class="text-xs text-base-content/60">61% đăng ký bằng Google</p>
+          </div></div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <!-- Biểu đồ lượt xem 14 ngày -->
+          <section class="card bg-base-100 border border-base-300 xl:col-span-2" aria-labelledby="views-title">
+            <div class="card-body p-4 gap-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="views-title" class="font-semibold">Lượt xem 14 ngày qua</h2>
+                <span class="text-sm text-base-content/60">Tổng <b class="text-base-content" id="views-total"></b></span>
+              </div>
+              <div class="relative">
+                <div id="views-chart" class="h-48 flex items-end gap-1 border-b border-base-300" role="img" aria-label="Biểu đồ cột lượt xem theo ngày"></div>
+                <div id="views-tip" class="hidden absolute -top-2 pointer-events-none -translate-x-1/2 -translate-y-full rounded-box bg-neutral text-neutral-content text-xs px-2 py-1 whitespace-nowrap"></div>
+              </div>
+              <div id="views-axis" class="flex gap-1 text-[10px] text-base-content/50"></div>
+              <details class="text-sm">
+                <summary class="cursor-pointer text-base-content/60">Xem dạng bảng</summary>
+                <table class="table table-xs mt-2"><thead><tr><th>Ngày</th><th class="text-right">Lượt xem</th></tr></thead><tbody id="views-table"></tbody></table>
+              </details>
+            </div>
+          </section>
+
+          <!-- Sắp xuất bản -->
+          <section class="card bg-base-100 border border-base-300" aria-labelledby="scheduled-title">
+            <div class="card-body p-4 gap-3">
+              <h2 id="scheduled-title" class="font-semibold">Sắp xuất bản</h2>
+              <ul class="flex flex-col divide-y divide-base-200">
+                <li class="py-2 flex gap-3">
+                  <span class="badge badge-info badge-soft badge-sm shrink-0 mt-0.5">09:00 mai</span>
+                  <a href="article-editor.html?id=4812350" class="text-sm hover:text-primary line-clamp-2">Tọa đàm trực tuyến: Chuyển đổi số trong giáo dục phổ thông</a>
+                </li>
+                <li class="py-2 flex gap-3">
+                  <span class="badge badge-info badge-soft badge-sm shrink-0 mt-0.5">20:00 16/12</span>
+                  <a href="article-editor.html?id=4812351" class="text-sm hover:text-primary line-clamp-2">Kết quả bốc thăm vòng bảng giải bóng đá khu vực</a>
+                </li>
+              </ul>
+              <a href="articles.html" class="link link-primary text-sm">Tất cả bài viết →</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Đọc nhiều hôm nay -->
+        <section class="card bg-base-100 border border-base-300" aria-labelledby="top-title">
+          <div class="card-body p-4 gap-3">
+            <h2 id="top-title" class="font-semibold">Đọc nhiều hôm nay</h2>
+            <div class="overflow-x-auto">
+              <table class="table table-sm">
+                <thead><tr><th class="w-8">#</th><th>Bài viết</th><th class="hidden md:table-cell">Chuyên mục</th><th class="text-right">Lượt xem</th><th class="hidden sm:table-cell text-right">Bình luận</th></tr></thead>
+                <tbody id="top-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="drawer-side z-30">
+      <label for="admin-drawer" aria-label="Đóng menu" class="drawer-overlay"></label>
+      <aside class="bg-base-100 border-r border-base-300 min-h-full w-64 flex flex-col">
+        <a href="dashboard.html" class="h-16 flex items-center px-6 font-serif text-xl font-bold border-b border-base-300">
+          <span class="text-primary">Ternal</span>Express
+          <span class="badge badge-xs badge-neutral ml-2 font-sans">Admin</span>
+        </a>
+        <ul class="menu w-full p-3 gap-1">
+          <li><a href="dashboard.html" class="menu-active" aria-current="page">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v4h-6zM14 13h6v6h-6zM4 15h6v4H4z"/></svg>Tổng quan</a></li>
+
+          <li class="menu-title mt-2">Nội dung</li>
+          <li><a href="articles.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2zM7 9h5M7 13h10M7 17h6"/></svg>Bài viết</a></li>
+          <li><a href="categories.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Danh mục</a></li>
+
+          <li class="menu-title mt-2">Cộng đồng</li>
+          <li><a href="comments.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>Bình luận</a></li>
+          <li><a href="reports.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Báo cáo vi phạm<span class="badge badge-sm badge-error">4</span></a></li>
+
+          <!-- Chỉ ADMIN thấy nhóm dưới -->
+          <li class="menu-title mt-2">Hệ thống</li>
+          <li><a href="moderation-logs.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>Kiểm duyệt AI</a></li>
+          <li><a href="users.html">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/></svg>Người dùng</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast toast-end z-50" id="toast" aria-live="polite"></div>
+
+  <script>
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+      $('toast').append(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+
+    $('today').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+    // Giả lập GET /api/v1/admin/stats/views?days=14 (lượt xem gộp từ Redis xuống Mongo mỗi 5 phút, PLAN mục 7)
+    const VIEWS = [142, 151, 138, 160, 172, 120, 115, 149, 158, 166, 171, 180, 166, 186].map((k) => k * 1000);
+    const days = VIEWS.map((_, i) => new Date(Date.now() - (VIEWS.length - 1 - i) * 864e5));
+    const fmt = (n) => n.toLocaleString('vi-VN');
+    const dLabel = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+    const max = Math.max(...VIEWS);
+    $('views-total').textContent = fmt(VIEWS.reduce((a, b) => a + b, 0));
+
+    // Cột đơn sắc, một chuỗi số liệu nên không cần chú thích; ngày cuối (hôm nay) đậm hơn để nhấn
+    $('views-chart').innerHTML = VIEWS.map((v, i) => `
+      <div class="flex-1 h-full flex items-end group cursor-default" data-i="${i}">
+        <div class="w-full rounded-t ${i === VIEWS.length - 1 ? 'bg-primary' : 'bg-primary/40'} group-hover:bg-primary transition-colors" style="height:${(v / max * 100).toFixed(1)}%"></div>
+      </div>`).join('');
+    $('views-axis').innerHTML = days.map((d, i) => `<span class="flex-1 text-center">${i % 2 === VIEWS.length % 2 ? dLabel(d) : ''}</span>`).join('');
+    $('views-table').innerHTML = days.map((d, i) => `<tr><td>${dLabel(d)}</td><td class="text-right tabular-nums">${fmt(VIEWS[i])}</td></tr>`).join('');
+
+    const tip = $('views-tip');
+    $('views-chart').addEventListener('mousemove', (e) => {
+      const col = e.target.closest('[data-i]');
+      if (!col) return tip.classList.add('hidden');
+      const i = +col.dataset.i;
+      const box = $('views-chart').getBoundingClientRect(), c = col.getBoundingClientRect();
+      tip.innerHTML = `<b>${dLabel(days[i])}</b> · ${fmt(VIEWS[i])} lượt xem`;
+      tip.style.left = `${c.left - box.left + c.width / 2}px`;
+      tip.style.top = `${box.height - (VIEWS[i] / max) * box.height}px`;
+      tip.classList.remove('hidden');
+    });
+    $('views-chart').addEventListener('mouseleave', () => tip.classList.add('hidden'));
+
+    // Giả lập GET /api/v1/admin/stats/top-articles (Redis sorted set trending, PLAN mục 7)
+    const TOP = [
+      ['Bộ đề xuất bỏ thi giữa kỳ, tăng đánh giá thường xuyên ở bậc THCS', 'Giáo dục', 31240, 230],
+      ['Giá vàng trong nước lập đỉnh mới, chênh lệch với thế giới thu hẹp', 'Kinh doanh', 25310, 76],
+      ['Tuyến vành đai mới thông xe sớm hai tháng, giảm ùn tắc cửa ngõ phía Đông', 'Thời sự', 18420, 128],
+      ['Ngân hàng đồng loạt giảm lãi suất cho vay mua nhà cuối năm', 'Kinh doanh', 9120, 45],
+      ['Đội tuyển quốc gia công bố danh sách 26 cầu thủ dự giải khu vực', 'Thể thao', 8870, 61],
+    ];
+    $('top-rows').innerHTML = TOP.map(([t, c, v, cm], i) => `
+      <tr>
+        <td class="font-serif font-bold text-lg text-base-content/40">${i + 1}</td>
+        <td><a href="../article.html" target="_blank" class="hover:text-primary line-clamp-1">${esc(t)}</a></td>
+        <td class="hidden md:table-cell whitespace-nowrap">${esc(c)}</td>
+        <td class="text-right tabular-nums">${fmt(v)}</td>
+        <td class="hidden sm:table-cell text-right tabular-nums">${cm}</td>
+      </tr>`).join('');
+  </script>
+</body>
+</html>
