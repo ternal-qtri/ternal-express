@@ -15,13 +15,13 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 |---|---|---|---|---|
 | ✓ | 0.1 | Khởi tạo git ở **gốc** monorepo, `.gitignore` chung (bỏ `.idea/`, `node_modules/`, `target/`, `.env`), tạo repo public trên GitHub | Hạ tầng | Repo public `ternal-qtri/ternal-express`, commit đầu `2df3925` (18/12/2026) |
 | ✓ | 0.2 | Đồng bộ PLAN với dự án vừa tạo: Maven, package `com.ternal`, daisyUI; nâng Java 17 → 25 trong `pom.xml` | Tài liệu | Đã chốt 18/12/2026 |
-| | 0.3 | `docker-compose.yml` profile `core`: PostgreSQL, Redis, Mailpit | Hạ tầng | |
-| | 0.4 | `.env` + `.env.example`; tách cấu hình theo profile `dev` / `test` / `prod`; bỏ mật khẩu DB ghi cứng trong `application.properties` | BE | |
-| | 0.5 | Thêm Flyway, đổi `ddl-auto=update` → `validate`, migration đầu tiên | BE | Theo quy ước JPA trong PLAN 3.1 |
-| | 0.6 | Thêm dependency còn thiếu: Redis, Flyway, Spring Modulith, Testcontainers, jjwt | BE | |
+| ✓ | 0.3 | `docker-compose.yml` profile `core`: PostgreSQL, Redis, Mailpit | Hạ tầng | Postgres map ra cổng 5433 (5432 đã có Postgres khác), cổng chỉ mở trên 127.0.0.1 |
+| ✓ | 0.4 | `.env` + `.env.example`; tách cấu hình theo profile `dev` / `test` / `prod`; bỏ mật khẩu DB ghi cứng trong `application.properties` | BE | Profile `dev` đọc `.env` qua `spring.config.import`, là profile mặc định |
+| ✓ | 0.5 | Thêm Flyway, đổi `ddl-auto=update` → `validate`, migration đầu tiên | BE | `V1__extensions.sql`: `unaccent`, `pg_trgm` |
+| ✓ | 0.6 | Thêm dependency còn thiếu: Redis, Flyway, Spring Modulith, Testcontainers, jjwt | BE | Modulith 2.0.10 (dòng cho Boot 4.0), Testcontainers 2.0.5 (Boot quản lý), jjwt 0.13.0 |
 | | 0.7 | Tạo cấu trúc package theo module: `auth`, `user`, `category`, `article`, `media`, `comment`, `moderation`, `search`, `shared` | BE | |
 | | 0.8 | Test kiến trúc Spring Modulith (`ApplicationModules.verify()`) | BE | |
-| | 0.9 | Test context chạy với Testcontainers PostgreSQL | BE | |
+| ✓ | 0.9 | Test context chạy với Testcontainers PostgreSQL | BE | `TestcontainersConfiguration` dùng chung, kiểm tra Flyway V1 và extension |
 | | 0.10 | Xử lý lỗi chung: `ProblemDetail` (RFC 9457), định dạng lỗi validation theo từng field | BE | Dùng cho mọi API sau này |
 | | 0.11 | Springdoc OpenAPI + script sinh type TypeScript (`openapi-typescript`) | BE+FE | |
 | | 0.12 | Log dạng JSON, endpoint health | BE | |
