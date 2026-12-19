@@ -25,11 +25,11 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 | ✓ | 0.10 | Xử lý lỗi chung: `ProblemDetail` (RFC 9457), định dạng lỗi validation theo từng field | BE | `shared.web.GlobalExceptionHandler`: `errors[{field, message}]`, 409 khi xung đột `@Version`, 500 không lộ chi tiết |
 | ✓ | 0.11 | Springdoc OpenAPI + script sinh type TypeScript (`openapi-typescript`) | BE+FE | `npm run gen:api` → `frontend/lib/api/schema.d.ts`; tắt tài liệu API ở prod |
 | ✓ | 0.12 | Log dạng JSON, endpoint health | BE | Log ECS ở prod; `/actuator/health/liveness`, `/readiness` (gồm DB, Redis) |
-| | 0.13 | Theme daisyUI: màu primary `#0f766e`, font Inter + Noto Serif, class `.headline` | FE | Lấy từ `ui-static` |
-| | 0.14 | Layout công khai: top bar, header, menu danh mục, footer | FE | `index.html` |
-| | 0.15 | Layout admin: drawer, sidebar, topbar, breadcrumb | FE | `admin/articles.html` |
+| ✓ | 0.13 | Theme daisyUI: màu primary `#0f766e`, font Inter + Noto Serif, class `.headline` | FE | Chỉ giao diện sáng; font qua `next/font/google` (tự phục vụ, có bộ chữ tiếng Việt) |
+| ✓ | 0.14 | Layout công khai: top bar, header, menu danh mục, footer | FE | `app/(public)/layout.tsx`; danh mục tạm ghi cứng trong `getMenuCategories()` tới 2.8 |
+| ✓ | 0.15 | Layout admin: drawer, sidebar, topbar, breadcrumb | FE | `AdminShell`; menu chưa lọc theo vai trò (1.11), chưa có menu tài khoản (1.9) |
 | | 0.16 | API client: `fetch` gửi cookie, gắn CSRF header, tự gọi refresh khi nhận 401 | FE | |
-| | 0.17 | Component dùng chung: toast, modal xác nhận, phân trang, trạng thái rỗng | FE | |
+| ✓ | 0.17 | Component dùng chung: toast, modal xác nhận, phân trang, trạng thái rỗng | FE | `useToast()`, `useConfirm()`, `Pagination` (URL `?page=` đếm từ 1), `EmptyState`; Vitest cho `pageRange` |
 | ✓ | 0.18 | CI GitHub Actions: build + test backend, lint + type-check + build frontend | Hạ tầng | `.github/workflows/ci.yml`, chạy khi push `main` và khi mở PR |
 | ✓ | 0.19 | `CLAUDE.md`, mẫu ADR, ADR 0001 chọn PostgreSQL | Tài liệu | Kèm cài `mattpocock-skills`, quy trình ở `docs/agents/workflow.md` |
 

@@ -29,6 +29,7 @@ cd backend && ./mvnw test -Dtest=TenClassTest   # một class test
 cd frontend && npm run dev                # chạy frontend
 cd frontend && npm run lint               # lint frontend
 cd frontend && npm run typecheck          # type-check frontend (next typegen + tsc)
+cd frontend && npm test                   # test Vitest (*.test.ts cạnh file được test)
 cd frontend && npm run gen:api            # sinh lib/api/schema.d.ts từ /v3/api-docs (backend phải đang chạy), commit file này
 python3 -m http.server 5500 --directory ui-static   # xem giao diện tĩnh
 ```

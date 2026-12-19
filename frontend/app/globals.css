@@ -1,27 +1,44 @@
 @import "tailwindcss";
-@plugin "daisyui";
 
-:root {
-  --foreground: #ffffff;
-  --background: #171717;
+/* Chỉ dùng giao diện sáng (đã chốt ở đợt 5 giai đoạn 0) */
+@plugin "daisyui" {
+  themes: light --default;
 }
 
+/* Ghi đè vài màu của theme light có sẵn, các màu khác giữ nguyên */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #0f766e;
+  --color-primary-content: #ffffff;
+}
+
+/* --font-inter, --font-noto-serif do next/font gắn lên <html> trong app/layout.tsx */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Tiêu đề bài viết. CSS thuần với var(--color-*), không @apply màu daisyUI (quy tắc trong CLAUDE.md) */
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.375;
+  color: var(--color-base-content);
+  transition: color 0.15s;
+}
+.headline:hover {
+  color: var(--color-primary);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Menu thả xuống tự lật lên trên khi sát đáy màn hình (giống ui-static) */
+[popover].dropdown {
+  position-try-fallbacks: flip-block;
 }

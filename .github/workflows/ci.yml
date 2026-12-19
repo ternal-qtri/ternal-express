@@ -44,4 +44,5 @@ jobs:
       - run: npm run lint
       # next typegen sinh LayoutProps, PageProps vào .next/types; checkout mới chưa có thư mục này
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
