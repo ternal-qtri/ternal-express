@@ -22,9 +22,9 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 | ✓ | 0.7 | Tạo cấu trúc package theo module: `auth`, `user`, `category`, `article`, `media`, `comment`, `moderation`, `search`, `shared` | BE | Mỗi module có `package-info.java` mô tả phạm vi |
 | ✓ | 0.8 | Test kiến trúc Spring Modulith (`ApplicationModules.verify()`) | BE | `ModularityTests`: kiểm tra đủ 9 module + `verify()`; đã thử vi phạm cố ý, test báo đỏ đúng |
 | ✓ | 0.9 | Test context chạy với Testcontainers PostgreSQL | BE | `TestcontainersConfiguration` dùng chung, kiểm tra Flyway V1 và extension |
-| | 0.10 | Xử lý lỗi chung: `ProblemDetail` (RFC 9457), định dạng lỗi validation theo từng field | BE | Dùng cho mọi API sau này |
-| | 0.11 | Springdoc OpenAPI + script sinh type TypeScript (`openapi-typescript`) | BE+FE | |
-| | 0.12 | Log dạng JSON, endpoint health | BE | |
+| ✓ | 0.10 | Xử lý lỗi chung: `ProblemDetail` (RFC 9457), định dạng lỗi validation theo từng field | BE | `shared.web.GlobalExceptionHandler`: `errors[{field, message}]`, 409 khi xung đột `@Version`, 500 không lộ chi tiết |
+| ✓ | 0.11 | Springdoc OpenAPI + script sinh type TypeScript (`openapi-typescript`) | BE+FE | `npm run gen:api` → `frontend/lib/api/schema.d.ts`; tắt tài liệu API ở prod |
+| ✓ | 0.12 | Log dạng JSON, endpoint health | BE | Log ECS ở prod; `/actuator/health/liveness`, `/readiness` (gồm DB, Redis) |
 | | 0.13 | Theme daisyUI: màu primary `#0f766e`, font Inter + Noto Serif, class `.headline` | FE | Lấy từ `ui-static` |
 | | 0.14 | Layout công khai: top bar, header, menu danh mục, footer | FE | `index.html` |
 | | 0.15 | Layout admin: drawer, sidebar, topbar, breadcrumb | FE | `admin/articles.html` |
