@@ -21,7 +21,9 @@ docs/       PLAN.md, BACKLOG.md, adr/, agents/
 ## Lệnh thường dùng
 
 ```bash
-cd backend && ./mvnw spring-boot:run      # chạy backend (cần Postgres, xem docs/BACKLOG.md 0.3)
+cp .env.example .env                      # lần đầu: tạo .env rồi điền mật khẩu
+docker compose --profile core up -d       # Postgres (cổng 5433), Redis (6379), Mailpit (SMTP 1025, web 8025)
+cd backend && ./mvnw spring-boot:run      # chạy backend, profile dev mặc định, đọc ../.env
 cd backend && ./mvnw test                 # toàn bộ test backend
 cd backend && ./mvnw test -Dtest=TenClassTest   # một class test
 cd frontend && npm run dev                # chạy frontend
@@ -37,7 +39,9 @@ python3 -m http.server 5500 --directory ui-static   # xem giao diện tĩnh
 - Quy ước JPA (tránh N+1): `spring.jpa.open-in-view=false`; `@ManyToOne(fetch = LAZY)`; danh sách dùng DTO projection hoặc `join fetch`; service trả DTO (ưu tiên `record`), không trả entity ra controller.
 - API REST dưới `/api/v1`. Lỗi trả `ProblemDetail` (RFC 9457); lỗi validation trả theo từng field.
 - Optimistic locking bằng `@Version`, xung đột trả 409.
-- Test: JUnit 5, Testcontainers cho Postgres/Redis/ES (không dùng H2), MockMvc cho API, test `ApplicationModules.verify()` cho ranh giới module.
+- Test: JUnit 5, Testcontainers cho Postgres/Redis/ES (không dùng H2), MockMvc cho API, test `ApplicationModules.verify()` cho ranh giới module (`ModularityTests`). Test tích hợp dùng `@ActiveProfiles("test")` + `@Import(TestcontainersConfiguration.class)`, không phụ thuộc compose đang chạy.
+- Cấu hình theo profile: `application.properties` (chung), `application-dev.properties` (local, đọc `.env`), `-test`, `-prod` (chỉ đọc biến môi trường). Không ghi secret vào file properties.
+- Thêm module mới: tạo package con của `com.ternal` kèm `package-info.java`, rồi thêm tên vào `ModularityTests`.
 
 ## Frontend
 

@@ -19,8 +19,8 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 | ✓ | 0.4 | `.env` + `.env.example`; tách cấu hình theo profile `dev` / `test` / `prod`; bỏ mật khẩu DB ghi cứng trong `application.properties` | BE | Profile `dev` đọc `.env` qua `spring.config.import`, là profile mặc định |
 | ✓ | 0.5 | Thêm Flyway, đổi `ddl-auto=update` → `validate`, migration đầu tiên | BE | `V1__extensions.sql`: `unaccent`, `pg_trgm` |
 | ✓ | 0.6 | Thêm dependency còn thiếu: Redis, Flyway, Spring Modulith, Testcontainers, jjwt | BE | Modulith 2.0.10 (dòng cho Boot 4.0), Testcontainers 2.0.5 (Boot quản lý), jjwt 0.13.0 |
-| | 0.7 | Tạo cấu trúc package theo module: `auth`, `user`, `category`, `article`, `media`, `comment`, `moderation`, `search`, `shared` | BE | |
-| | 0.8 | Test kiến trúc Spring Modulith (`ApplicationModules.verify()`) | BE | |
+| ✓ | 0.7 | Tạo cấu trúc package theo module: `auth`, `user`, `category`, `article`, `media`, `comment`, `moderation`, `search`, `shared` | BE | Mỗi module có `package-info.java` mô tả phạm vi |
+| ✓ | 0.8 | Test kiến trúc Spring Modulith (`ApplicationModules.verify()`) | BE | `ModularityTests`: kiểm tra đủ 9 module + `verify()`; đã thử vi phạm cố ý, test báo đỏ đúng |
 | ✓ | 0.9 | Test context chạy với Testcontainers PostgreSQL | BE | `TestcontainersConfiguration` dùng chung, kiểm tra Flyway V1 và extension |
 | | 0.10 | Xử lý lỗi chung: `ProblemDetail` (RFC 9457), định dạng lỗi validation theo từng field | BE | Dùng cho mọi API sau này |
 | | 0.11 | Springdoc OpenAPI + script sinh type TypeScript (`openapi-typescript`) | BE+FE | |
@@ -30,7 +30,7 @@ Thứ tự từ trên xuống là thứ tự nên làm: việc sau thường c�
 | | 0.15 | Layout admin: drawer, sidebar, topbar, breadcrumb | FE | `admin/articles.html` |
 | | 0.16 | API client: `fetch` gửi cookie, gắn CSRF header, tự gọi refresh khi nhận 401 | FE | |
 | | 0.17 | Component dùng chung: toast, modal xác nhận, phân trang, trạng thái rỗng | FE | |
-| | 0.18 | CI GitHub Actions: build + test backend, lint + type-check + build frontend | Hạ tầng | |
+| ✓ | 0.18 | CI GitHub Actions: build + test backend, lint + type-check + build frontend | Hạ tầng | `.github/workflows/ci.yml`, chạy khi push `main` và khi mở PR |
 | ✓ | 0.19 | `CLAUDE.md`, mẫu ADR, ADR 0001 chọn PostgreSQL | Tài liệu | Kèm cài `mattpocock-skills`, quy trình ở `docs/agents/workflow.md` |
 
 ## Giai đoạn 1. Xác thực và người dùng
